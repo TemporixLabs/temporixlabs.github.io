@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Temporix Labs — Design. Simulate. Run.</title>
+    <meta
+      name="description"
+      content="Explore Temporix OS, Studio and Emulator, three Rust projects for embedded development. Experiment with pulse timing in the interactive signal lab."
+    />
+    <meta property="og:title" content="Temporix Labs" />
+    <meta property="og:description" content="Design. Simulate. Run. Embedded systems in Rust." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://temporixlabs.github.io/" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <script src="preferences.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="lab.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-fr="Aller au contenu">Skip to content</a>
+    <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="wave" viewBox="0 0 24 24"><path d="M1 14h5V5h6v14h6v-8h5" /></symbol>
+      <symbol id="auto" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="13" rx="2" />
+        <path d="M8 21h8m-4-4v4" />
+      </symbol>
+      <symbol id="light" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+      </symbol>
+      <symbol id="dark" viewBox="0 0 24 24">
+        <path d="M21 14A9 9 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z" />
+      </symbol>
+    </svg>
+
+    <header id="top">
+      <div class="wrap bar">
+        <a class="brand" href="#top">
+          <img src="assets/mark.svg" width="36" height="36" alt="" />
+          <span>Temporix <b>Labs</b></span>
+        </a>
+        <nav>
+          <a href="#projects" data-fr="Projets">Projects</a>
+          <a href="#lab" data-fr="Labo de signaux">Signal lab</a>
+          <a href="#contribute" data-fr="Contribuer">Contribute</a>
+        </nav>
+        <div class="tools">
+          <div class="languages" hidden>
+            <a lang="en" hreflang="en" href="?lang=en" aria-label="English">EN</a>
+            <a lang="fr" hreflang="fr" href="?lang=fr" aria-label="Français">FR</a>
+          </div>
+          <label class="theme" hidden>
+            <span class="sr" data-fr="Thème">Theme</span>
+            <svg aria-hidden="true"><use href="#auto" /></svg>
+            <select id="theme">
+              <option value="auto" data-fr="Auto">Auto</option>
+              <option value="dark" data-fr="Sombre">Dark</option>
+              <option value="light" data-fr="Clair">Light</option>
+            </select>
+          </label>
+          <a class="github" href="https://github.com/TemporixLabs/"
+            >GitHub <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap intro">
+          <div class="copy">
+            <div class="eyebrow">
+              <svg aria-hidden="true"><use href="#wave" /></svg>
+              <span data-fr="Systèmes embarqués en Rust">Embedded systems in Rust</span>
+            </div>
+            <h1>
+              <span data-fr="Concevez.">Design.</span>
+              <span data-fr="Simulez.">Simulate.</span>
+              <span data-fr="Exécutez.">Run.</span>
+            </h1>
+            <p
+              data-fr="Nous développons un système temps réel, un émulateur ESP32 et un atelier d’électronique virtuel pour tester vos montages et vos programmes."
+            >
+              We’re building a real-time operating system, an ESP32 emulator and a virtual workbench to test
+              circuits and firmware together.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#projects"
+                ><span data-fr="Voir les projets">Explore projects</span
+                ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" /></svg
+              ></a>
+              <a class="btn" href="#lab"
+                ><svg aria-hidden="true"><use href="#wave" /></svg
+                ><span data-fr="Essayer le labo">Try the signal lab</span></a
+              >
+            </div>
+          </div>
+          <div class="art" aria-hidden="true">
+            <img width="720" height="540" src="assets/board.svg" alt="" fetchpriority="high" />
+            <svg viewBox="0 0 720 540" class="guides">
+              <path d="M209 239V144L172 107H47M444 112h92l34-34h84M287 406v33l39 39h152" />
+              <g>
+                <circle cx="209" cy="239" r="5" />
+                <circle cx="444" cy="112" r="5" />
+                <circle cx="287" cy="406" r="5" />
+              </g>
+              <text x="47" y="95">GPIO 15</text>
+              <text x="654" y="66" text-anchor="end">GND</text>
+              <text x="478" y="466" text-anchor="end">UART / TX</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap block" id="projects" aria-labelledby="projects-heading">
+        <div class="heading">
+          <h2 id="projects-heading" data-fr="Nos projets">Our projects</h2>
+          <span class="status" data-fr="En développement">In development</span>
+        </div>
+        <div class="projects">
+          <article class="os">
+            <svg class="project-icon" aria-hidden="true" viewBox="0 0 32 32">
+              <path d="m2 10 14-7 14 7-14 7ZM2 16l14 7 14-7M2 22l14 7 14-7" />
+            </svg>
+            <h3>Temporix OS</h3>
+            <p
+              data-fr="Un micro-noyau temps réel en Rust. Il décide quelle tâche s’exécute et limite les ressources auxquelles elle accède."
+            >
+              A real-time microkernel in Rust. It decides which task runs next and limits which resources each
+              task can access.
+            </p>
+            <details>
+              <summary data-fr="Priorité des tâches">Task priorities</summary>
+              <p
+                data-fr="Lorsqu’un capteur signale une donnée, une tâche prioritaire peut interrompre le rafraîchissement de l’écran. Les tâches échangent des messages dans des files de taille bornée."
+              >
+                When a sensor reports a reading, a high-priority task can interrupt a display update. Tasks
+                exchange messages through queues with a fixed capacity.
+              </p>
+            </details>
+          </article>
+          <article class="studio">
+            <svg class="project-icon" aria-hidden="true" viewBox="0 0 32 32">
+              <rect x="2" y="4" width="28" height="21" rx="3" />
+              <path d="M6 15h5l3-6 4 11 3-5h5M12 29h8m-4-4v4" />
+            </svg>
+            <h3>Temporix Studio</h3>
+            <p
+              data-fr="Un atelier web auto-hébergé et une application de bureau. Câblez une carte virtuelle, posez des sondes GPIO et observez la sortie série."
+            >
+              A self-hosted web and desktop workbench. Wire a virtual board, attach GPIO probes and inspect
+              serial output.
+            </p>
+            <details>
+              <summary data-fr="Sondes logiques">Logic probes</summary>
+              <p
+                data-fr="Reliez un interrupteur à une entrée et une LED à une sortie. Comparez les transitions des deux broches sur un même chronogramme et consultez les messages UART."
+              >
+                Connect a switch to an input and an LED to an output. Compare the two pins on one timeline and
+                read the UART messages from the firmware.
+              </p>
+            </details>
+          </article>
+          <article class="emulator">
+            <svg class="project-icon" aria-hidden="true" viewBox="0 0 32 32">
+              <rect x="6" y="6" width="20" height="20" rx="3" />
+              <path
+                d="M12 12h8v8h-8zM10 2v4m6-4v4m6-4v4M10 26v4m6-4v4m6-4v4M2 10h4m-4 6h4m-4 6h4m20-12h4m-4 6h4m-4 6h4"
+              />
+            </svg>
+            <h3>Temporix Emulator</h3>
+            <p
+              data-fr="Le moteur de simulation de Studio. Il exécute du code pour la famille ESP32 et modélise le processeur, la mémoire et les périphériques."
+            >
+              The engine behind Studio. It runs ESP32-family firmware by modelling the processor, memory and
+              peripherals.
+            </p>
+            <details>
+              <summary data-fr="Registres GPIO">GPIO registers</summary>
+              <p
+                data-fr="Quand le programme écrit dans un registre GPIO, le moteur met à jour la broche virtuelle. Les travaux portent sur les architectures RISC-V de l’ESP32-S31 et Xtensa de l’ESP32-S3."
+              >
+                When firmware writes to a GPIO register, the engine updates the virtual pin. Work covers both
+                the RISC-V ESP32-S31 and the Xtensa ESP32-S3.
+              </p>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap block" id="lab" aria-labelledby="lab-heading">
+        <div class="eyebrow">
+          <svg aria-hidden="true"><use href="#wave" /></svg><span data-fr="Labo de signaux">Signal lab</span>
+        </div>
+        <h2 id="lab-heading" data-fr="Explorez la largeur d’impulsion">Explore pulse width</h2>
+        <p
+          class="lead"
+          data-fr="En modulation de largeur d’impulsion (PWM), le rapport cyclique indique la part de chaque période passée à l’état haut. Essayez de le diviser par deux à fréquence constante."
+        >
+          In pulse-width modulation (PWM), duty cycle is the fraction of each period that the signal stays
+          high. Try halving the duty cycle while keeping the frequency fixed.
+        </p>
+        <div class="experiment">
+          <div class="controls" hidden>
+            <div class="setting">
+              <label for="frequency" data-fr="Fréquence">Frequency</label>
+              <output id="hz" for="frequency"></output>
+              <input id="frequency" type="range" min="100" max="2000" step="50" value="500" />
+            </div>
+            <div class="setting">
+              <label for="duty" data-fr="Rapport cyclique">Duty cycle</label>
+              <output id="percent" for="duty"></output>
+              <input id="duty" type="range" min="0" max="100" value="50" />
+            </div>
+            <button type="button" class="btn" id="reset" data-fr="Réinitialiser">Reset</button>
+          </div>
+          <div class="scope">
+            <div class="scope-label">
+              <span data-fr="Signal PWM idéal">Ideal PWM signal</span>
+              <span data-fr="1 ms / division">1 ms / division</span>
+            </div>
+            <div class="screen" aria-hidden="true">
+              <span>1</span><span>0</span>
+              <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
+                <path
+                  id="signal"
+                  d="M0 50h100v100h100V50h100v100h100V50h100v100h100V50h100v100h100V50h100v100h100"
+                />
+              </svg>
+            </div>
+            <div class="scale" aria-hidden="true"><span>0</span><span>5</span><span>10 ms</span></div>
+            <dl aria-live="polite" aria-atomic="true">
+              <div>
+                <dt data-fr="Période">Period</dt>
+                <dd id="period">2 ms</dd>
+              </div>
+              <div>
+                <dt data-fr="État haut">High time</dt>
+                <dd id="high">1 ms</dd>
+              </div>
+              <div>
+                <dt data-fr="État bas">Low time</dt>
+                <dd id="low">1 ms</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <p
+          class="note"
+          data-fr="Cette illustration interactive calcule un signal idéal dans votre navigateur. Elle n’exécute aucun microprogramme."
+        >
+          This interactive illustration calculates an ideal signal in your browser. It does not run firmware.
+        </p>
+      </section>
+
+      <section class="wrap block contact" id="contribute" aria-labelledby="contact-heading">
+        <div>
+          <h2 id="contact-heading" data-fr="Contribuer">Get involved</h2>
+          <p
+            data-fr="Nous souhaitons publier ces projets en logiciel libre. Vous pouvez déjà proposer une correction, vérifier une traduction ou suggérer une expérience pour le labo."
+          >
+            We plan to release these projects as open source. You can already fix a typo, review a translation
+            or suggest a signal lab experiment.
+          </p>
+        </div>
+        <a class="btn" href="https://github.com/TemporixLabs/.github/blob/main/CONTRIBUTING.md"
+          ><span data-fr="Guide de contribution">Contribution guide</span
+          ><svg aria-hidden="true"><use href="#out" /></svg
+        ></a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <a class="brand" href="#top"
+            ><img src="assets/mark.svg" width="28" height="28" alt="" /> Temporix Labs</a
+          >
+          <a href="https://github.com/TemporixLabs/temporixlabs.github.io"
+            ><span data-fr="Code du site">Website source</span>
+            <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+        <p
+          class="note"
+          data-fr="Une simulation peut différer du matériel réel. Vérifiez le brochage, les contraintes électriques et les délais sur la révision exacte de votre carte. Les marques et noms de modèles appartiennent à leurs titulaires respectifs. Leur mention n’implique aucune affiliation ni approbation des fabricants."
+        >
+          Simulation can differ from real hardware. Verify pin assignments, electrical limits and timing on
+          your specific board revision. Trademarks and board names belong to their respective owners.
+          References do not imply affiliation or manufacturer endorsement.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

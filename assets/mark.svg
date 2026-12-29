@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <title>Temporix Labs</title>
+  <rect x="1" y="1" width="38" height="38" rx="10" fill="#50edc2"/>
+  <path d="M7 16h6l3-6h17M21 10v19m6-12h6" stroke="#092025" stroke-width="3.6" stroke-linejoin="round"/>
+  <circle cx="21" cy="29" r="3.5" fill="#092025"/>
+</svg>
