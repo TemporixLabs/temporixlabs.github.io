@@ -1,8 +1,8 @@
 # Temporix Labs website
 
-[English](https://temporixlabs.github.io/?lang=en) · [Français](https://temporixlabs.github.io/?lang=fr) · [Signal lab](https://temporixlabs.github.io/#lab)
+[English](https://temporixlabs.github.io/?lang=en) · [Français](https://temporixlabs.github.io/?lang=fr) · [Studio screenshots](https://temporixlabs.github.io/#studio)
 
-The site introduces Temporix OS, Studio and Emulator. It serves static files
+The site introduces Temporix OS, Emulator and Studio. It serves static files
 from the repository root without a build step, external fonts or analytics.
 The board artwork is illustrative. It is not a wiring reference.
 
@@ -22,35 +22,40 @@ Open [the local site](http://127.0.0.1:8000/) in a browser.
 2. With Auto selected, switch the system theme while the page is open.
    Select Dark and Light manually, then reload to check persistence.
    The site stores only the language and theme settings in local storage.
-3. Use the keyboard to open each project description, move both sliders and
-   reset the experiment. Check the pulse timings against the table below.
+3. Use the keyboard to open each project description and to reach every
+   screenshot link. Each link opens the full-size image.
+4. In French, check that every screenshot has a French alternative text and
+   caption. The screenshots themselves keep the English interface.
+5. Check the browser console for errors and confirm that every image loads.
 
-## Signal lab
+## Screenshots
 
-The plot covers 10 ms. For frequency `f` in hertz and duty cycle `d` in percent,
-the period in milliseconds is `1000 / f`. High time is `period × d / 100`
-and low time is the rest of the period. At either duty limit the output is
-constant. The displayed period still refers to the configured generator.
+`assets/screens/` holds WebP captures of a development build of Studio,
+taken with the English interface in a 1440 × 900 window and scaled to at
+most 1200 pixels wide. Keep each file under 300 KB. Before adding a capture,
+check that it shows no file path, host name, port, date or personal data,
+and crop out vendor lists that the caption does not need.
 
-| Frequency | Duty | Period | High time | Low time |
-| ---: | ---: | ---: | ---: | ---: |
-| 500 Hz | 50% | 2 ms | 1 ms | 1 ms |
-| 500 Hz | 25% | 2 ms | 0.5 ms | 1.5 ms |
-| 1,000 Hz | 0% | 1 ms | 0 ms | 1 ms |
-| 2,000 Hz | 100% | 0.5 ms | 0.5 ms | 0 ms |
+Each `img` needs `width`, `height`, an English `alt` and a French
+`data-fr-alt`. Captions use `data-fr` like the rest of the page.
 
-The example uses ideal pulses calculated in JavaScript. It does not run
-firmware or model electrical effects. Simulation can differ from real hardware.
-Board and product names belong to their respective owners. Use of these names
-does not imply affiliation or endorsement.
+## Validation claims
+
+The “Where things stand” section separates what is measured on boards, what
+is only simulated and what is machine-checked. Update it whenever the status
+changes. Do not claim certification, safety functions, physical validation
+or any affiliation with a manufacturer. Simulation can differ from real
+hardware. Product, board, protocol and project names belong to their
+respective owners. Use of these names does not imply affiliation or
+endorsement.
 
 ## Editing the site
 
-- `index.html` holds the English copy and French interface strings in `data-fr`.
+- `index.html` holds the English copy and French strings in `data-fr` and
+  `data-fr-alt`.
 - `preferences.js` selects the language and appearance.
 - `style.css` defines the responsive layout and theme colors.
-- `lab.js` computes the waveform and timings.
-- `assets/` contains the original SVG illustrations.
+- `assets/` contains the original SVG illustrations and the screenshots.
 
 See the [contribution guide](https://github.com/TemporixLabs/.github/blob/main/CONTRIBUTING.md)
-for translations, corrections and experiment ideas.
+for translations, corrections and workshop ideas.

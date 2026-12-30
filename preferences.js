@@ -35,6 +35,10 @@
       document.querySelectorAll("[data-fr]").forEach((el) => {
         el.textContent = el.dataset.fr;
       });
+      // Screenshots keep the English interface. Only their descriptions change.
+      document.querySelectorAll("[data-fr-alt]").forEach((img) => {
+        img.alt = img.dataset.frAlt;
+      });
     }
     const languages = document.querySelector(".languages");
     for (const link of languages.querySelectorAll("a")) {

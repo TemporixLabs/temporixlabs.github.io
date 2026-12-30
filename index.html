@@ -7,7 +7,7 @@
     <title>Temporix Labs — Design. Simulate. Run.</title>
     <meta
       name="description"
-      content="Explore Temporix OS, Studio and Emulator, three Rust projects for embedded development. Experiment with pulse timing in the interactive signal lab."
+      content="Temporix OS, Emulator and Studio: a real-time kernel in Rust, a microcontroller emulator and a browser workbench for boards, industrial automation, robotics and FPGA labs."
     />
     <meta property="og:title" content="Temporix Labs" />
     <meta property="og:description" content="Design. Simulate. Run. Embedded systems in Rust." />
@@ -16,13 +16,16 @@
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <script src="preferences.js"></script>
     <link rel="stylesheet" href="style.css" />
-    <script defer src="lab.js"></script>
   </head>
   <body>
     <a class="skip" href="#main" data-fr="Aller au contenu">Skip to content</a>
     <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
       <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
       <symbol id="wave" viewBox="0 0 24 24"><path d="M1 14h5V5h6v14h6v-8h5" /></symbol>
+      <symbol id="screens" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m2 17 6-6 5 5 3-3 6 6M15.5 8.5h.01" />
+      </symbol>
       <symbol id="auto" viewBox="0 0 24 24">
         <rect x="2" y="4" width="20" height="13" rx="2" />
         <path d="M8 21h8m-4-4v4" />
@@ -44,7 +47,8 @@
         </a>
         <nav>
           <a href="#projects" data-fr="Projets">Projects</a>
-          <a href="#lab" data-fr="Labo de signaux">Signal lab</a>
+          <a href="#studio" data-fr="Studio">Studio</a>
+          <a href="#status" data-fr="État">Status</a>
           <a href="#contribute" data-fr="Contribuer">Contribute</a>
         </nav>
         <div class="tools">
@@ -82,20 +86,20 @@
               <span data-fr="Exécutez.">Run.</span>
             </h1>
             <p
-              data-fr="Nous développons un système temps réel, un émulateur ESP32 et un atelier d’électronique virtuel pour tester vos montages et vos programmes."
+              data-fr="Nous développons un noyau temps réel en Rust, notre propre émulateur de microcontrôleurs et un atelier qui s’ouvre dans le navigateur, de la LED qui clignote au convoyeur piloté par automate, en passant par les bras robotisés et les cartes FPGA."
             >
-              We’re building a real-time operating system, an ESP32 emulator and a virtual workbench to test
-              circuits and firmware together.
+              We’re building a real-time kernel in Rust, our own microcontroller emulator and a workbench that
+              runs in your browser, from a blinking LED to PLC-driven conveyors, robot arms and FPGA boards.
             </p>
             <div class="actions">
-              <a class="btn primary" href="#projects"
+              <a class="btn primary" href="#studio"
+                ><svg aria-hidden="true"><use href="#screens" /></svg
+                ><span data-fr="Voir Studio">See Studio</span></a
+              >
+              <a class="btn" href="#projects"
                 ><span data-fr="Voir les projets">Explore projects</span
                 ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" /></svg
               ></a>
-              <a class="btn" href="#lab"
-                ><svg aria-hidden="true"><use href="#wave" /></svg
-                ><span data-fr="Essayer le labo">Try the signal lab</span></a
-              >
             </div>
           </div>
           <div class="art" aria-hidden="true">
@@ -127,40 +131,25 @@
             </svg>
             <h3>Temporix OS</h3>
             <p
-              data-fr="Un micro-noyau temps réel en Rust. Il décide quelle tâche s’exécute et limite les ressources auxquelles elle accède."
+              data-fr="Un noyau temps réel en Rust pour les microcontrôleurs Espressif RISC-V et Xtensa. La cible principale est l’ESP32-S31, avec un portage sur l’ESP32-S3."
             >
-              A real-time microkernel in Rust. It decides which task runs next and limits which resources each
-              task can access.
+              A real-time kernel in Rust for Espressif RISC-V and Xtensa microcontrollers. The ESP32-S31 is the
+              main target, with a port to the ESP32-S3.
             </p>
             <details>
-              <summary data-fr="Priorité des tâches">Task priorities</summary>
+              <summary data-fr="Ordonnancement et preuves">Scheduling and proofs</summary>
               <p
-                data-fr="Lorsqu’un capteur signale une donnée, une tâche prioritaire peut interrompre le rafraîchissement de l’écran. Les tâches échangent des messages dans des files de taille bornée."
+                data-fr="Ordonnancement préemptif à priorités fixes avec plafond de priorité immédiat, files de messages de capacité bornée et protection mémoire par tâche (PMP, vérifiée en simulation pour l’instant). Les images sont reproductibles et leur comportement est comparé à des programmes témoins sous Zephyr et FreeRTOS."
               >
-                When a sensor reports a reading, a high-priority task can interrupt a display update. Tasks
-                exchange messages through queues with a fixed capacity.
+                Fixed-priority preemptive scheduling with an immediate priority ceiling, message queues with
+                bounded capacity and per-task memory protection (PMP, checked in simulation so far). Images are
+                reproducible, and their behaviour is compared with witness programs on Zephyr and FreeRTOS.
               </p>
-            </details>
-          </article>
-          <article class="studio">
-            <svg class="project-icon" aria-hidden="true" viewBox="0 0 32 32">
-              <rect x="2" y="4" width="28" height="21" rx="3" />
-              <path d="M6 15h5l3-6 4 11 3-5h5M12 29h8m-4-4v4" />
-            </svg>
-            <h3>Temporix Studio</h3>
-            <p
-              data-fr="Un atelier web auto-hébergé et une application de bureau. Câblez une carte virtuelle, posez des sondes GPIO et observez la sortie série."
-            >
-              A self-hosted web and desktop workbench. Wire a virtual board, attach GPIO probes and inspect
-              serial output.
-            </p>
-            <details>
-              <summary data-fr="Sondes logiques">Logic probes</summary>
               <p
-                data-fr="Reliez un interrupteur à une entrée et une LED à une sortie. Comparez les transitions des deux broches sur un même chronogramme et consultez les messages UART."
+                data-fr="Des preuves Lean 4 vérifiées par machine couvrent le choix de la tâche prête, le protocole de plafond de priorité et les droits des tâches. Le code Rust est confronté à ces modèles sur des milliers de cas."
               >
-                Connect a switch to an input and an LED to an output. Compare the two pins on one timeline and
-                read the UART messages from the firmware.
+                Machine-checked Lean 4 proofs cover ready-task selection, the priority-ceiling protocol and task
+                rights. The Rust code is checked against these models on thousands of cases.
               </p>
             </details>
           </article>
@@ -173,97 +162,358 @@
             </svg>
             <h3>Temporix Emulator</h3>
             <p
-              data-fr="Le moteur de simulation de Studio. Il exécute du code pour la famille ESP32 et modélise le processeur, la mémoire et les périphériques."
+              data-fr="Notre propre émulateur pour l’ESP32, l’ESP32-S3 et l’ESP32-S31, écran et tactile compris, ainsi que l’AVR ATmega328P, le PIC16F876A et une partie du STM32F103 (Blue Pill)."
             >
-              The engine behind Studio. It runs ESP32-family firmware by modelling the processor, memory and
-              peripherals.
+              Our own emulator for the ESP32, ESP32-S3 and ESP32-S31, including display and touch, plus the AVR
+              ATmega328P, the PIC16F876A and a subset of the STM32F103 (Blue Pill).
             </p>
             <details>
-              <summary data-fr="Registres GPIO">GPIO registers</summary>
+              <summary data-fr="Modèle temporel">Timing model</summary>
               <p
-                data-fr="Quand le programme écrit dans un registre GPIO, le moteur met à jour la broche virtuelle. Les travaux portent sur les architectures RISC-V de l’ESP32-S31 et Xtensa de l’ESP32-S3."
+                data-fr="Un modèle au cycle près estime la durée d’exécution du code. Il est calibré à partir de mesures sur des cartes de développement ESP32-S3. Aucune carte ESP32-S31 n’a encore été testée&nbsp;: les durées de cette puce sont simulées."
               >
-                When firmware writes to a GPIO register, the engine updates the virtual pin. Work covers both
-                the RISC-V ESP32-S31 and the Xtensa ESP32-S3.
+                A cycle-level model estimates how long code takes to run. It is calibrated with measurements on
+                ESP32-S3 development boards. No ESP32-S31 board has been tested yet, so timings for that chip are
+                simulated.
+              </p>
+            </details>
+          </article>
+          <article class="studio">
+            <svg class="project-icon" aria-hidden="true" viewBox="0 0 32 32">
+              <rect x="2" y="4" width="28" height="21" rx="3" />
+              <path d="M6 15h5l3-6 4 11 3-5h5M12 29h8m-4-4v4" />
+            </svg>
+            <h3>Temporix Studio</h3>
+            <p
+              data-fr="Un atelier qui s’ouvre dans le navigateur, écrit en Rust et compilé en WebAssembly, avec des scènes 3D rendues par wgpu. Câblez une carte virtuelle, ajoutez des afficheurs et suivez chaque signal."
+            >
+              A workbench that runs in your browser, written in Rust and compiled to WebAssembly, with 3D scenes
+              rendered by wgpu. Wire a virtual board, add displays and follow every signal.
+            </p>
+            <details>
+              <summary data-fr="Ateliers">Workshops</summary>
+              <p
+                data-fr="Profils de cartes, afficheurs sur platine d’essai (LCD, OLED, 7 segments), instruments et chronogrammes, scènes industrielles programmées en texte structuré IEC 61131-3, bras robotisés, trancheur pour imprimante 3D de bureau et labo FPGA en Verilog, VHDL et Julia."
+              >
+                Board profiles, breadboard displays (LCD, OLED, 7-segment), instruments and timing diagrams,
+                industrial scenes programmed in IEC 61131-3 Structured Text, robot arms, a desktop 3D printer
+                slicer and an FPGA lab in Verilog, VHDL and Julia.
               </p>
             </details>
           </article>
         </div>
       </section>
 
-      <section class="wrap block" id="lab" aria-labelledby="lab-heading">
+      <section class="wrap block" id="studio" aria-labelledby="studio-heading">
         <div class="eyebrow">
-          <svg aria-hidden="true"><use href="#wave" /></svg><span data-fr="Labo de signaux">Signal lab</span>
+          <svg aria-hidden="true"><use href="#screens" /></svg
+          ><span data-fr="Captures d’écran">Screenshots</span>
         </div>
-        <h2 id="lab-heading" data-fr="Explorez la largeur d’impulsion">Explore pulse width</h2>
+        <h2 id="studio-heading" data-fr="Studio en images">Inside Studio</h2>
         <p
           class="lead"
-          data-fr="En modulation de largeur d’impulsion (PWM), le rapport cyclique indique la part de chaque période passée à l’état haut. Essayez de le diviser par deux à fréquence constante."
+          data-fr="Ces captures montrent la version en développement, avec l’interface en anglais. Les fonctions et la présentation peuvent encore changer. Sélectionnez une image pour l’agrandir."
         >
-          In pulse-width modulation (PWM), duty cycle is the fraction of each period that the signal stays
-          high. Try halving the duty cycle while keeping the frequency fixed.
+          These captures show the development build with its English interface. Features and layouts may still
+          change. Select an image to view it at full size.
         </p>
-        <div class="experiment">
-          <div class="controls" hidden>
-            <div class="setting">
-              <label for="frequency" data-fr="Fréquence">Frequency</label>
-              <output id="hz" for="frequency"></output>
-              <input id="frequency" type="range" min="100" max="2000" step="50" value="500" />
-            </div>
-            <div class="setting">
-              <label for="duty" data-fr="Rapport cyclique">Duty cycle</label>
-              <output id="percent" for="duty"></output>
-              <input id="duty" type="range" min="0" max="100" value="50" />
-            </div>
-            <button type="button" class="btn" id="reset" data-fr="Réinitialiser">Reset</button>
-          </div>
-          <div class="scope">
-            <div class="scope-label">
-              <span data-fr="Signal PWM idéal">Ideal PWM signal</span>
-              <span data-fr="1 ms / division">1 ms / division</span>
-            </div>
-            <div class="screen" aria-hidden="true">
-              <span>1</span><span>0</span>
-              <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
-                <path
-                  id="signal"
-                  d="M0 50h100v100h100V50h100v100h100V50h100v100h100V50h100v100h100V50h100v100h100"
-                />
-              </svg>
-            </div>
-            <div class="scale" aria-hidden="true"><span>0</span><span>5</span><span>10 ms</span></div>
-            <dl aria-live="polite" aria-atomic="true">
-              <div>
-                <dt data-fr="Période">Period</dt>
-                <dd id="period">2 ms</dd>
-              </div>
-              <div>
-                <dt data-fr="État haut">High time</dt>
-                <dd id="high">1 ms</dd>
-              </div>
-              <div>
-                <dt data-fr="État bas">Low time</dt>
-                <dd id="low">1 ms</dd>
-              </div>
-            </dl>
-          </div>
+
+        <h3 class="group" data-fr="Cartes et instruments">Boards and instruments</h3>
+        <div class="gallery">
+          <figure class="wide">
+            <a class="shot" href="assets/screens/board.webp">
+              <img
+                src="assets/screens/board.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="A generic ESP32-S31 board with four GPIO probes, a logic analyzer showing square waves on three pins and a serial monitor."
+                data-fr-alt="Carte ESP32-S31 générique avec quatre sondes GPIO, un analyseur logique affichant des signaux carrés sur trois broches et un moniteur série."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Instruments et chronogrammes">Instruments and timing diagrams</strong>
+              <span
+                data-fr="Un profil de carte avec sondes GPIO, analyseur logique et moniteur série sur un même temps simulé."
+                >A board profile with GPIO probes, a logic analyzer and a serial monitor sharing one simulated
+                clock.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/screens/home.webp">
+              <img
+                src="assets/screens/home.webp"
+                width="1200"
+                height="667"
+                loading="lazy"
+                decoding="async"
+                alt="Studio home screen with eight workshop categories, from microcontrollers to power electronics, and a Work In Progress entry."
+                data-fr-alt="Écran d’accueil de Studio avec huit catégories d’ateliers, des microcontrôleurs à l’électronique de puissance, et une entrée Work In Progress."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Choisir un atelier">Choose a workshop</strong>
+              <span
+                data-fr="Microcontrôleurs, robotique, impression 3D, régulation, automatisme industriel, FPGA, électrotechnique et électronique de puissance."
+                >Microcontrollers, robotics, 3D printing, control systems, industrial automation, FPGA, electrical
+                engineering and power electronics.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/screens/lcd.webp">
+              <img
+                src="assets/screens/lcd.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="A 16 by 2 character LCD showing “Temporix” and “Hello LCD!”, wired to a virtual board on a breadboard."
+                data-fr-alt="Afficheur LCD 16 × 2 indiquant «&nbsp;Temporix&nbsp;» et «&nbsp;Hello LCD!&nbsp;», câblé à une carte virtuelle sur une platine d’essai."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Afficheurs sur platine d’essai">Breadboard displays</strong>
+              <span
+                data-fr="Un LCD de caractères piloté par un court programme. Studio propose aussi des écrans OLED et des afficheurs 7 segments."
+                >A character LCD driven by a short program. Studio also offers OLED screens and 7-segment
+                displays.</span
+              >
+            </figcaption>
+          </figure>
         </div>
+
+        <h3 class="group" data-fr="Automatisme industriel">Industrial automation</h3>
+        <div class="gallery">
+          <figure>
+            <a class="shot" href="assets/screens/conveyor.webp">
+              <img
+                src="assets/screens/conveyor.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="3D view of the CV-101 sorting conveyor with a camera, parts on the belt, an ejector and OK and NOK bins, next to speed control settings."
+                data-fr-alt="Vue 3D du convoyeur de tri CV-101 avec une caméra, des pièces sur la bande, un éjecteur et des bacs OK et NOK, à côté des réglages de vitesse."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Convoyeur de tri CV-101">CV-101 sorting conveyor</strong>
+              <span
+                data-fr="Une caméra, un codeur et un éjecteur trient les pièces pendant qu’une boucle PI maintient la vitesse de la bande."
+                >A camera, an encoder and an ejector sort parts while a PI loop holds the belt speed.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/screens/st.webp">
+              <img
+                src="assets/screens/st.webp"
+                width="690"
+                height="792"
+                loading="lazy"
+                decoding="async"
+                alt="Code editor showing the CV-101 PLC program in Structured Text, with assignments and an IF block."
+                data-fr-alt="Éditeur de code affichant le programme automate du CV-101 en texte structuré, avec des affectations et un bloc IF."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Programme automate en texte structuré">PLC program in Structured Text</strong>
+              <span
+                data-fr="La logique du convoyeur est un programme IEC 61131-3 modifiable, à tester sur un essai de 10 secondes."
+                >The conveyor logic is an editable IEC 61131-3 program that you can test in a 10-second run.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/screens/beltstop.webp">
+              <img
+                src="assets/screens/beltstop.webp"
+                width="1200"
+                height="693"
+                loading="lazy"
+                decoding="async"
+                alt="Configurable conveyor exercise: a 3D belt with a carton stopped under sensor B1 at 600 mm, next to a two-line Structured Text program and its I/O values."
+                data-fr-alt="Exercice de convoyeur configurable&nbsp;: bande 3D avec un carton arrêté sous le capteur B1 à 600 mm, à côté d’un programme de deux lignes en texte structuré et de ses entrées-sorties."
+              />
+            </a>
+            <figcaption>
+              <span class="tag" data-fr="En cours">In progress</span>
+              <strong data-fr="Convoyeur configurable">Configurable conveyor</strong>
+              <span
+                data-fr="Placez le capteur, programmez l’arrêt puis mettez en service l’installation sur un rack d’automate simulé."
+                >Place the sensor, program the stop, then commission the line on a simulated PLC rack.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/screens/motion.webp">
+              <img
+                src="assets/screens/motion.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="Single-axis motion bench with a Structured Text program on the left and speed curves for the reference, the belt and a box on the right."
+                data-fr-alt="Banc de mouvement mono-axe avec un programme en texte structuré à gauche et les courbes de vitesse de la consigne, de la bande et d’une boîte à droite."
+              />
+            </a>
+            <figcaption>
+              <span class="tag" data-fr="En cours">In progress</span>
+              <strong data-fr="Banc de mouvement mono-axe">Single-axis motion bench</strong>
+              <span
+                data-fr="Comparez les courbes de vitesse et testez des défauts comme une faible adhérence ou un codeur bloqué."
+                >Compare speed curves and try faults such as low grip or a frozen encoder.</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+
+        <h3 class="group" data-fr="Robotique et fabrication">Robotics and fabrication</h3>
+        <div class="gallery">
+          <figure>
+            <a class="shot" href="assets/screens/robot.webp">
+              <img
+                src="assets/screens/robot.webp"
+                width="1200"
+                height="638"
+                loading="lazy"
+                decoding="async"
+                alt="Generic six-axis industrial arm in a 3D view with a grid floor, and six joint sliders."
+                data-fr-alt="Bras industriel générique à six axes en vue 3D sur une grille, avec six curseurs d’articulation."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Catalogue de bras robotisés">Robot arm catalogue</strong>
+              <span
+                data-fr="Orientez chaque articulation en 3D, puis passez au schéma cinématique, aux équations ou à une vue dynamique calculée avec MuJoCo."
+                >Move each joint in 3D, then switch to the kinematic diagram, the equations or a dynamic view
+                computed with MuJoCo.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/screens/printer.webp">
+              <img
+                src="assets/screens/printer.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="3D model of a desktop 3D printer printing a gear, with placement, scale and slicing settings."
+                data-fr-alt="Modèle 3D d’une imprimante 3D de bureau imprimant un engrenage, avec les réglages de placement, d’échelle et de découpe."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Imprimante 3D de bureau">Desktop 3D printer</strong>
+              <span
+                data-fr="Placez un modèle STL sur le plateau, découpez-le en couches et suivez l’impression simulée."
+                >Place an STL model on the bed, slice it into layers and follow the simulated print.</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+
+        <h3 class="group" data-fr="Labo FPGA">FPGA lab</h3>
+        <div class="gallery">
+          <figure>
+            <a class="shot" href="assets/screens/fpga.webp">
+              <img
+                src="assets/screens/fpga.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="Model of a DE2 FPGA board with lit LEDs, seven-segment displays and an LCD reading “Welcome to Temporix Studio”."
+                data-fr-alt="Modèle d’une carte FPGA DE2 avec des LED allumées, des afficheurs 7 segments et un LCD indiquant «&nbsp;Welcome to Temporix Studio&nbsp;»."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Carte FPGA DE2">DE2 FPGA board</strong>
+              <span
+                data-fr="Parcourez des exercices en Verilog, VHDL et Julia et comparez les sorties simulées à une référence, événement par événement."
+                >Browse exercises in Verilog, VHDL and Julia and compare simulated outputs with a reference, event
+                by event.</span
+              >
+            </figcaption>
+          </figure>
+          <aside class="soon" aria-labelledby="soon-heading">
+            <span class="tag" data-fr="Bientôt">Coming soon</span>
+            <svg class="project-icon" aria-hidden="true" viewBox="0 0 32 32">
+              <path d="M3 15 16 4l13 11M7 12v15h18V12M13 27v-8h6v8" />
+            </svg>
+            <h3 id="soon-heading" data-fr="Domotique et bâtiment">Home and building automation</h3>
+            <p
+              data-fr="Une maison pilotée par la météo&nbsp;: éclairage, volets, chauffage, énergie et supervision CVC, reliés par des réseaux KNX, BACnet, Modbus, MQTT, DALI et Matter simulés."
+            >
+              A weather-driven house with lighting, shutters, heating, energy and HVAC supervision, connected
+              through simulated KNX, BACnet, Modbus, MQTT, DALI and Matter networks.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="wrap block" id="status" aria-labelledby="status-heading">
+        <h2 id="status-heading" data-fr="Où en sommes-nous&nbsp;?">Where things stand</h2>
         <p
-          class="note"
-          data-fr="Cette illustration interactive calcule un signal idéal dans votre navigateur. Elle n’exécute aucun microprogramme."
+          class="lead"
+          data-fr="Nous distinguons ce qui est mesuré sur carte, ce qui est seulement simulé et ce qui est prouvé."
         >
-          This interactive illustration calculates an ideal signal in your browser. It does not run firmware.
+          We keep a clear line between what is measured on boards, what is only simulated and what is proved.
         </p>
+        <ul class="facts">
+          <li>
+            <span class="badge measured" data-fr="Mesuré sur carte">Measured on boards</span>
+            <h3>ESP32-S3</h3>
+            <p
+              data-fr="Les mesures sont faites sur des cartes de développement ESP32-S3. Elles servent à calibrer le modèle temporel de l’émulateur."
+            >
+              Measurements are taken on ESP32-S3 development boards. They calibrate the emulator’s timing model.
+            </p>
+          </li>
+          <li>
+            <span class="badge simulated" data-fr="Simulé uniquement">Simulation only</span>
+            <h3>ESP32-S31</h3>
+            <p
+              data-fr="La cible principale fonctionne dans l’émulateur. Aucune carte ESP32-S31 n’a encore été testée. La protection mémoire par tâche (PMP) n’est vérifiée qu’en simulation."
+            >
+              The main target runs in the emulator. No ESP32-S31 board has been tested yet. Per-task memory
+              protection (PMP) is checked in simulation only.
+            </p>
+          </li>
+          <li>
+            <span class="badge proved" data-fr="Vérifié par machine">Machine-checked</span>
+            <h3 data-fr="Preuves Lean 4">Lean 4 proofs</h3>
+            <p
+              data-fr="Choix de la tâche prête, protocole de plafond de priorité et droits des tâches. Le code Rust est confronté aux modèles prouvés sur des milliers de cas. Les autres parties du noyau ne sont pas prouvées."
+            >
+              Ready-task selection, the priority-ceiling protocol and task rights. The Rust code is checked against
+              the proved models on thousands of cases. Other parts of the kernel are not proved.
+            </p>
+          </li>
+          <li>
+            <span class="badge teaching" data-fr="Simulation pédagogique">Teaching simulation</span>
+            <h3 data-fr="Scènes de Studio">Studio scenes</h3>
+            <p
+              data-fr="Les automates, robots, machines et réseaux de Studio sont simulés. Ils ne commandent aucun équipement réel et n’ont pas été validés sur du matériel physique. Aucune certification ni fonction de sécurité n’est revendiquée."
+            >
+              Studio’s PLCs, robots, machines and networks are simulated. They do not control real equipment and
+              have not been validated on physical hardware. No certification or safety function is claimed.
+            </p>
+          </li>
+        </ul>
       </section>
 
       <section class="wrap block contact" id="contribute" aria-labelledby="contact-heading">
         <div>
           <h2 id="contact-heading" data-fr="Contribuer">Get involved</h2>
           <p
-            data-fr="Nous souhaitons publier ces projets en logiciel libre. Vous pouvez déjà proposer une correction, vérifier une traduction ou suggérer une expérience pour le labo."
+            data-fr="Nous souhaitons publier ces projets en logiciel libre. Vous pouvez déjà proposer une correction, vérifier une traduction ou suggérer une idée d’atelier."
           >
             We plan to release these projects as open source. You can already fix a typo, review a translation
-            or suggest a signal lab experiment.
+            or suggest a workshop idea.
           </p>
         </div>
         <a class="btn" href="https://github.com/TemporixLabs/.github/blob/main/CONTRIBUTING.md"
@@ -286,11 +536,12 @@
         </div>
         <p
           class="note"
-          data-fr="Une simulation peut différer du matériel réel. Vérifiez le brochage, les contraintes électriques et les délais sur la révision exacte de votre carte. Les marques et noms de modèles appartiennent à leurs titulaires respectifs. Leur mention n’implique aucune affiliation ni approbation des fabricants."
+          data-fr="Une simulation peut différer du matériel réel. Vérifiez le brochage, les contraintes électriques et les délais sur la révision exacte de votre carte. Les captures proviennent d’une version en développement. Les noms de produits, de cartes, de protocoles et de projets cités sur cette page ou visibles dans les captures appartiennent à leurs titulaires respectifs. Leur mention n’implique aucune affiliation, aucun parrainage ni aucune approbation."
         >
           Simulation can differ from real hardware. Verify pin assignments, electrical limits and timing on
-          your specific board revision. Trademarks and board names belong to their respective owners.
-          References do not imply affiliation or manufacturer endorsement.
+          your specific board revision. Screenshots come from a development build. Product, board, protocol
+          and project names mentioned on this page or visible in the screenshots belong to their respective
+          owners. Their mention does not imply affiliation, sponsorship or endorsement.
         </p>
       </div>
     </footer>
