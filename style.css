@@ -477,6 +477,11 @@ figcaption {
   font-size: 0.95rem;
   line-height: 1.55;
 }
+.studio details a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .tryouts .btn {
   justify-self: start;
   margin-top: 0.45rem;

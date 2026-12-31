@@ -42,6 +42,18 @@ Each `img` needs `width`, `height`, an English `alt` and a French
 
 ## Online workshops
 
+Every published workshop has a card under “Try it online” and a link in the
+Studio card of the home page. Add both with each new workshop.
+
+`workshops/writing/index.html` is the handwriting workshop as one
+self-contained page of about 11 MB. It embeds its models, WebAssembly and
+licence notices and makes no network request. It contains only open or
+generic machines: SO-101 (Apache-2.0), the generic R-101 and C-102 arms and a
+generic XYZ gantry. Its “Trademarks and limits” section lists the names it
+cites, in English and French. Its encrypted demo link carries the text in the
+URL fragment, which browsers do not send to the server. Replace the file as a
+whole with a new build. Do not edit it here.
+
 `workshops/engraving/index.html` is the CNC text engraving workshop as one
 self-contained page of about 3 MB. It embeds its WebAssembly, font and
 licence notices and makes no network request. The mill and its V-bit are
