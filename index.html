@@ -194,12 +194,12 @@
             <details>
               <summary data-fr="Ateliers">Workshops</summary>
               <p
-                data-fr="Profils de cartes, afficheurs sur platine d’essai (LCD, OLED, 7 segments), instruments et chronogrammes, scènes industrielles programmées en texte structuré IEC 61131-3, bras robotisés, trancheur pour imprimante 3D de bureau, labo FPGA en Verilog, VHDL et Julia, ainsi qu’une maison et un immeuble tertiaire reliés par des réseaux de terrain simulés."
+                data-fr="Profils de cartes, afficheurs sur platine d’essai (LCD, OLED, 7 segments), instruments et chronogrammes, scènes industrielles programmées en texte structuré IEC 61131-3, bras robotisés, trancheur pour imprimante 3D de bureau, fraisage CNC, chasse aux problèmes de sécurité dans une salle industrielle, labo FPGA en Verilog, VHDL et Julia, ainsi qu’une maison et un immeuble tertiaire reliés par des réseaux de terrain simulés."
               >
                 Board profiles, breadboard displays (LCD, OLED, 7-segment), instruments and timing diagrams,
                 industrial scenes programmed in IEC 61131-3 Structured Text, robot arms, a desktop 3D printer
-                slicer, an FPGA lab in Verilog, VHDL and Julia, and a home and an office building linked by
-                simulated field buses.
+                slicer, CNC milling, a safety and security hunt in an industrial room, an FPGA lab in Verilog,
+                VHDL and Julia, and a home and an office building linked by simulated field buses.
               </p>
             </details>
           </article>
@@ -371,6 +371,26 @@
               >
             </figcaption>
           </figure>
+          <figure class="wide">
+            <a class="shot" href="assets/screens/othunt.webp">
+              <img
+                src="assets/screens/othunt.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="OT-Hunt room in 3D with a mixing tank behind a light curtain, a pump, a PLC cabinet, a network cabinet and an operator desk, above a list of objects to inspect."
+                data-fr-alt="Salle OT-Hunt en 3D avec une cuve agitée derrière une barrière immatérielle, une pompe, une armoire d’automate, une baie réseau et un poste opérateur, au-dessus d’une liste d’objets à inspecter."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="OT-Hunt&nbsp;: sécurité des machines et cybersécurité industrielle">OT-Hunt: machine safety and OT security</strong>
+              <span
+                data-fr="Trouvez huit problèmes dans une salle de procédé générique, puis déclenchez des attaques simulées, durcissez la cellule et vérifiez que la tentative suivante est refusée. L’activité ne contient aucun outil d’attaque et n’émet aucun trafic réseau."
+                >Find eight problems in a generic process room, then trigger simulated attacks, harden the cell and check that the next attempt is refused. The activity contains no attack tool and sends no network traffic.</span
+              >
+            </figcaption>
+          </figure>
         </div>
 
         <h3 class="group" data-fr="Robotique et fabrication">Robotics and fabrication</h3>
@@ -411,8 +431,28 @@
             <figcaption>
               <strong data-fr="Imprimante 3D de bureau">Desktop 3D printer</strong>
               <span
-                data-fr="Placez un modèle STL sur le plateau, découpez-le en couches et suivez l’impression simulée."
-                >Place an STL model on the bed, slice it into layers and follow the simulated print.</span
+                data-fr="Placez un modèle STL ou un texte en relief sur le plateau, découpez-le en couches et suivez l’impression simulée."
+                >Place an STL model or a raised text on the bed, slice it into layers and follow the simulated print.</span
+              >
+            </figcaption>
+          </figure>
+          <figure class="wide">
+            <a class="shot" href="assets/screens/milling.webp">
+              <img
+                src="assets/screens/milling.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="CNC milling workshop: a G-code program for a 40 by 30 mm pocket on the left, and a generic mill cutting the part in 3D on the right, with positions, tool and removed volume below."
+                data-fr-alt="Atelier de fraisage CNC&nbsp;: à gauche, un programme G-code pour une poche de 40 × 30 mm&nbsp;; à droite, une fraiseuse générique qui usine la pièce en 3D, avec les positions, l’outil et le volume enlevé en dessous."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Fraisage CNC">CNC milling</strong>
+              <span
+                data-fr="Écrivez un programme G-code, vérifiez-le, puis regardez une fraiseuse trois axes générique usiner le brut. La simulation signale les collisions et les dépassements de course. N’envoyez aucun programme à une machine réelle sans le vérifier sur sa commande."
+                >Write a G-code program, check it, then watch a generic three-axis mill cut the stock. The simulation reports collisions and travel limits. Do not send a program to a real machine without checking it on that machine’s control.</span
               >
             </figcaption>
           </figure>
@@ -468,6 +508,26 @@
             </figcaption>
           </figure>
           <figure>
+            <a class="shot" href="assets/screens/model.webp">
+              <img
+                src="assets/screens/model.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="3D model of the first floor of the office building, each zone shaded by its CO₂ level, with air ducts, and a card giving the IFC class, GlobalId, networks and BACnet object of the selected air box."
+                data-fr-alt="Maquette 3D du premier étage de l’immeuble, chaque zone colorée selon son taux de CO₂, avec les gaines d’air et une fiche donnant la classe IFC, le GlobalId, les réseaux et l’objet BACnet de la boîte de débit d’air sélectionnée."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Immeuble tertiaire en 3D, depuis son modèle IFC4">Office building in 3D, from its IFC4 model</strong>
+              <span
+                data-fr="Isolez un étage ou la toiture, colorez les zones selon la température ou le CO₂ et sélectionnez un élément pour lire son identité IFC, ses réseaux, ses valeurs en direct et ses alarmes. Murs, portes, gaines et équipements viennent d’un même fichier IFC4."
+                >Isolate a floor or the roof, colour the zones by temperature or CO₂ and select an element to read its IFC identity, networks, live values and alarms. Walls, doors, ducts and equipment all come from one IFC4 file.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
             <a class="shot" href="assets/screens/office.webp">
               <img
                 src="assets/screens/office.webp"
@@ -486,6 +546,26 @@
                 >A generic building with three floors and twelve zones, read from an IFC4 model. Follow the air
                 handling unit with heat recovery and CO₂ demand control, DALI lighting from presence and
                 daylight, and Modbus sub-metering.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/screens/supervision.webp">
+              <img
+                src="assets/screens/supervision.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="Supervision tab of the office building: a simulated BACnet/IP station with its preheat and night set point, calendars, and weekly schedules for occupation and heating."
+                data-fr-alt="Onglet Supervision de l’immeuble&nbsp;: une station BACnet/IP simulée avec sa relance et sa consigne de nuit, ses calendriers et ses programmes hebdomadaires d’occupation et de chauffage."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Supervision et profils de régulation">Supervision and control profiles</strong>
+              <span
+                data-fr="Lisez les programmes et les calendriers d’une station BACnet/IP simulée, modifiez la relance ou forcez une consigne. Un autre onglet compare quatre profils de régulation pédagogiques sur une semaine."
+                >Read the schedules and calendars of a simulated BACnet/IP station, change the preheat or override a set point. Another tab compares four teaching control profiles over one week.</span
               >
             </figcaption>
           </figure>
@@ -525,10 +605,9 @@
             <figcaption>
               <strong data-fr="Avalanche d’alarmes en chaufferie">Alarm flood in the boiler room</strong>
               <span
-                data-fr="Une coupure de courant arrête les deux chaudières en cascade. La liste gérée n’affiche que la cause première, à acquitter, à côté de la liste brute. L’écran de supervision BACnet/IP et des profils de régulation pédagogiques sont encore en cours."
+                data-fr="Une coupure de courant arrête les deux chaudières en cascade. La liste gérée n’affiche que la cause première, à acquitter, à côté de la liste brute."
                 >A power cut stops the two cascaded boilers. The managed list shows only the first-out cause,
-                ready to acknowledge, next to the raw list. The BACnet/IP supervision screen and teaching
-                control profiles are still in progress.</span
+                ready to acknowledge, next to the raw list.</span
               >
             </figcaption>
           </figure>
