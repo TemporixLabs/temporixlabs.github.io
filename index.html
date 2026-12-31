@@ -7,7 +7,7 @@
     <title>Temporix Labs — Design. Simulate. Run.</title>
     <meta
       name="description"
-      content="Temporix OS, Emulator and Studio: a real-time kernel in Rust, a microcontroller emulator and a browser workbench for boards, industrial automation, robotics and FPGA labs."
+      content="Temporix OS, Emulator and Studio: a real-time kernel in Rust, a microcontroller emulator and a browser workbench for boards, industrial automation, robotics, FPGA and building automation labs."
     />
     <meta property="og:title" content="Temporix Labs" />
     <meta property="og:description" content="Design. Simulate. Run. Embedded systems in Rust." />
@@ -86,10 +86,11 @@
               <span data-fr="Exécutez.">Run.</span>
             </h1>
             <p
-              data-fr="Nous développons un noyau temps réel en Rust, notre propre émulateur de microcontrôleurs et un atelier qui s’ouvre dans le navigateur, de la LED qui clignote au convoyeur piloté par automate, en passant par les bras robotisés et les cartes FPGA."
+              data-fr="Nous développons un noyau temps réel en Rust, notre propre émulateur de microcontrôleurs et un atelier qui s’ouvre dans le navigateur, de la LED qui clignote au convoyeur piloté par automate, en passant par les bras robotisés, les cartes FPGA et des bâtiments simulés."
             >
               We’re building a real-time kernel in Rust, our own microcontroller emulator and a workbench that
-              runs in your browser, from a blinking LED to PLC-driven conveyors, robot arms and FPGA boards.
+              runs in your browser, from a blinking LED to PLC-driven conveyors, robot arms, FPGA boards and
+              simulated buildings.
             </p>
             <div class="actions">
               <a class="btn primary" href="#studio"
@@ -193,11 +194,12 @@
             <details>
               <summary data-fr="Ateliers">Workshops</summary>
               <p
-                data-fr="Profils de cartes, afficheurs sur platine d’essai (LCD, OLED, 7 segments), instruments et chronogrammes, scènes industrielles programmées en texte structuré IEC 61131-3, bras robotisés, trancheur pour imprimante 3D de bureau et labo FPGA en Verilog, VHDL et Julia."
+                data-fr="Profils de cartes, afficheurs sur platine d’essai (LCD, OLED, 7 segments), instruments et chronogrammes, scènes industrielles programmées en texte structuré IEC 61131-3, bras robotisés, trancheur pour imprimante 3D de bureau, labo FPGA en Verilog, VHDL et Julia, ainsi qu’une maison et un immeuble tertiaire reliés par des réseaux de terrain simulés."
               >
                 Board profiles, breadboard displays (LCD, OLED, 7-segment), instruments and timing diagrams,
                 industrial scenes programmed in IEC 61131-3 Structured Text, robot arms, a desktop 3D printer
-                slicer and an FPGA lab in Verilog, VHDL and Julia.
+                slicer, an FPGA lab in Verilog, VHDL and Julia, and a home and an office building linked by
+                simulated field buses.
               </p>
             </details>
           </article>
@@ -246,19 +248,19 @@
               <img
                 src="assets/screens/home.webp"
                 width="1200"
-                height="667"
+                height="750"
                 loading="lazy"
                 decoding="async"
-                alt="Studio home screen with eight workshop categories, from microcontrollers to power electronics, and a Work In Progress entry."
-                data-fr-alt="Écran d’accueil de Studio avec huit catégories d’ateliers, des microcontrôleurs à l’électronique de puissance, et une entrée Work In Progress."
+                alt="Studio home screen with eleven workshop categories, from microcontrollers to power electronics, including the virtual home and the office building, below the industrial scene tools and above a Work In Progress entry."
+                data-fr-alt="Écran d’accueil de Studio avec onze catégories d’ateliers, des microcontrôleurs à l’électronique de puissance, dont la maison virtuelle et l’immeuble tertiaire, sous les outils des scènes industrielles et au-dessus d’une entrée Work In Progress."
               />
             </a>
             <figcaption>
               <strong data-fr="Choisir un atelier">Choose a workshop</strong>
               <span
-                data-fr="Microcontrôleurs, robotique, impression 3D, régulation, automatisme industriel, FPGA, électrotechnique et électronique de puissance."
-                >Microcontrollers, robotics, 3D printing, control systems, industrial automation, FPGA, electrical
-                engineering and power electronics.</span
+                data-fr="Onze catégories, des microcontrôleurs, de la robotique et de l’impression 3D à l’automatisme industriel, à la domotique et au bâtiment, au FPGA, à l’électrotechnique et à l’électronique de puissance."
+                >Eleven categories, from microcontrollers, robotics and 3D printing to industrial automation,
+                home and building automation, FPGA, electrical engineering and power electronics.</span
               >
             </figcaption>
           </figure>
@@ -443,7 +445,7 @@
 
         <h3 class="group" data-fr="Domotique et bâtiment">Home and building automation</h3>
         <div class="gallery">
-          <figure class="wide">
+          <figure>
             <a class="shot" href="assets/screens/villa.webp">
               <img
                 src="assets/screens/villa.webp"
@@ -488,6 +490,27 @@
             </figcaption>
           </figure>
           <figure>
+            <a class="shot" href="assets/screens/lift.webp">
+              <img
+                src="assets/screens/lift.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="Lift tab of the office building: the car between the first and second floors, going up at 1.39 m/s with its door closed, six trips since midnight, and its sub-meter showing 1345 W returned."
+                data-fr-alt="Onglet Lift de l’immeuble tertiaire&nbsp;: la cabine entre le premier et le deuxième étage, en montée à 1,39 m/s porte fermée, six trajets depuis minuit, et son sous-compteur indiquant 1345 W renvoyés."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Ascenseur de l’immeuble">The building’s lift</strong>
+              <span
+                data-fr="Suivez la position de la cabine, la porte et les trajets. L’entraînement régénératif renvoie de l’énergie, comptée sur le sous-compteur propre à l’ascenseur."
+                >Follow the car position, the door and the trips. The regenerative drive returns energy, counted
+                on the lift’s own sub-meter.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
             <a class="shot" href="assets/screens/alarms.webp">
               <img
                 src="assets/screens/alarms.webp"
@@ -502,10 +525,10 @@
             <figcaption>
               <strong data-fr="Avalanche d’alarmes en chaufferie">Alarm flood in the boiler room</strong>
               <span
-                data-fr="Une coupure de courant arrête les deux chaudières en cascade. La liste gérée n’affiche que la cause première, à acquitter, à côté de la liste brute. L’écran de supervision BACnet/IP, l’ascenseur et des profils de régulation pédagogiques sont encore en cours."
+                data-fr="Une coupure de courant arrête les deux chaudières en cascade. La liste gérée n’affiche que la cause première, à acquitter, à côté de la liste brute. L’écran de supervision BACnet/IP et des profils de régulation pédagogiques sont encore en cours."
                 >A power cut stops the two cascaded boilers. The managed list shows only the first-out cause,
-                ready to acknowledge, next to the raw list. The BACnet/IP supervision screen, the lift and
-                teaching control profiles are still in progress.</span
+                ready to acknowledge, next to the raw list. The BACnet/IP supervision screen and teaching
+                control profiles are still in progress.</span
               >
             </figcaption>
           </figure>
