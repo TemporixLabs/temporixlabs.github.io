@@ -71,6 +71,9 @@ plate shows an overhang warning. Same rules as above.
   or `temporixlabs.lang`. Links marked `data-keep-lang` pass the current
   language.
 - Its header links back to `#try`.
+- Each page can copy an encrypted link that opens the animation and plays it
+  in a loop. The settings are in the URL fragment, which a browser does not
+  send to the server. The key is in the link, or comes from a passphrase.
 - The “Try it online” section can take further entries. Add a `figure` to
   its gallery with a WebP capture under `assets/screens/`, as for the
   screenshots below. The link opens the workshop, not the image.
