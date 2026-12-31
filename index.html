@@ -47,6 +47,7 @@
         </a>
         <nav>
           <a href="#projects" data-fr="Projets">Projects</a>
+          <a href="#try" data-fr="Essayer">Try it</a>
           <a href="#studio" data-fr="Studio">Studio</a>
           <a href="#status" data-fr="État">Status</a>
           <a href="#contribute" data-fr="Contribuer">Contribute</a>
@@ -203,6 +204,51 @@
               </p>
             </details>
           </article>
+        </div>
+      </section>
+
+      <section class="wrap block" id="try" aria-labelledby="try-heading">
+        <div class="eyebrow">
+          <svg aria-hidden="true"><use href="#out" /></svg
+          ><span data-fr="Dans votre navigateur">In your browser</span>
+        </div>
+        <h2 id="try-heading" data-fr="Essayer en ligne">Try it online</h2>
+        <p
+          class="lead"
+          data-fr="Des ateliers autonomes, sans installation ni compte. Chaque page contient ses modèles et ne fait aucune requête externe. Seules des machines ouvertes ou génériques y figurent."
+        >
+          Self-contained workshops, with no installation or account. Each page contains its models and makes no
+          external requests. Only open or generic machines are included.
+        </p>
+        <div class="gallery tryouts">
+            <figure>
+              <a class="shot" href="workshops/engraving/" data-keep-lang>
+                <img
+                  src="assets/screens/engraving.webp"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                  alt="CNC text engraving: a generic V-bit has engraved “Temporix” in cursive on the stock of a simulated mill, next to the text form and the generated G-code."
+                  data-fr-alt="Gravure de texte CNC&nbsp;: une fraise en V générique a gravé «&nbsp;Temporix&nbsp;» en cursive sur le brut d’une fraiseuse simulée, à côté du formulaire de texte et du G-code généré."
+                />
+              </a>
+              <figcaption>
+                <strong data-fr="Le texte passe à la fraise">The text goes under the cutter</strong>
+                <span
+                  data-fr="Saisissez un texte : une police cursive à trait unique devient un programme G-code commenté pour une fraise en V. Simulez-le bloc à bloc, suivez l’enlèvement de matière et exportez la pièce en STL."
+                  >Type a text: a single-stroke cursive font becomes a commented G-code program for a
+                  V-bit. Simulate it block by block, watch the material being removed and export the part as STL.</span
+                >
+                <a class="btn try" href="workshops/engraving/" data-keep-lang
+                  ><span data-fr="Ouvrir la gravure de texte">Open text engraving</span
+                  ><svg aria-hidden="true"><use href="#out" /></svg
+                ></a>
+                <small data-fr="Page unique d’environ 3&nbsp;Mo · simulation pédagogique">
+                  Single page of about 3&nbsp;MB · teaching simulation</small
+                >
+              </figcaption>
+            </figure>
         </div>
       </section>
 

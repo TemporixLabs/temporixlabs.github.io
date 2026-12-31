@@ -23,7 +23,8 @@ Open [the local site](http://127.0.0.1:8000/) in a browser.
    Select Dark and Light manually, then reload to check persistence.
    The site stores only the language and theme settings in local storage.
 3. Use the keyboard to open each project description and to reach every
-   screenshot link. Each link opens the full-size image.
+   screenshot link. Each gallery link opens the full-size image. The links
+   under “Try it online” open the workshop.
 4. In French, check that every screenshot has a French alternative text and
    caption. The screenshots themselves keep the English interface.
 5. Check the browser console for errors and confirm that every image loads.
@@ -38,6 +39,28 @@ and crop out vendor lists that the caption does not need.
 
 Each `img` needs `width`, `height`, an English `alt` and a French
 `data-fr-alt`. Captions use `data-fr` like the rest of the page.
+
+## Online workshops
+
+`workshops/engraving/index.html` is the CNC text engraving workshop as one
+self-contained page of about 3 MB. It embeds its WebAssembly, font and
+licence notices and makes no network request. The mill and its V-bit are
+generic teaching models. Its “Trademarks and limits” section lists the names
+it cites, in English and French. Replace the file as a whole with a new build.
+Do not edit it here.
+
+- The page follows the site settings. It reads the theme from
+  `temporixlabs.theme` (Auto, Dark or Light) and the language from `?lang=`
+  or `temporixlabs.lang`. Links marked `data-keep-lang` pass the current
+  language.
+- Its header links back to `#try`.
+- The “Try it online” section can take further entries. Add a `figure` to
+  its gallery with a WebP capture under `assets/screens/`, as for the
+  screenshots below. The link opens the workshop, not the image.
+
+Check the page with the local server above, in both languages and both
+themes, on a phone width. The browser console must stay free of errors and
+the network panel must show only the page itself.
 
 ## Validation claims
 

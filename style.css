@@ -477,6 +477,13 @@ figcaption {
   font-size: 0.95rem;
   line-height: 1.55;
 }
+.tryouts .btn {
+  justify-self: start;
+  margin-top: 0.45rem;
+}
+.tryouts small {
+  font-size: 0.82rem;
+}
 figcaption strong {
   color: var(--text);
   font-size: 1.05rem;

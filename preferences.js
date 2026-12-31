@@ -51,6 +51,14 @@
     }
     languages.hidden = false;
 
+    // Workshops read the same language and theme keys. Pass the language
+    // explicitly so the page opens in it even before a choice is saved.
+    document.querySelectorAll("a[data-keep-lang]").forEach((link) => {
+      const url = new URL(link.href);
+      url.searchParams.set("lang", page.lang);
+      link.href = url.href;
+    });
+
     const picker = document.getElementById("theme");
     const icon = document.querySelector(".theme use");
     picker.value = page.dataset.theme;
