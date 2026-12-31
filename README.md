@@ -62,7 +62,8 @@ it cites, in English and French. Replace the file as a whole with a new build.
 Do not edit it here.
 
 `workshops/printing-text/index.html` is the relief text workshop for the
-generic 3D printer, one self-contained page of about 5 MB. It uses the generic
+generic 3D printers, a gantry, a delta or a box, one self-contained page of
+about 5 MB. It uses the generic
 term FFF (fused filament fabrication). The standing
 plate shows an overhang warning. Same rules as above.
 
