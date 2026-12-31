@@ -418,7 +418,7 @@
 
         <h3 class="group" data-fr="Labo FPGA">FPGA lab</h3>
         <div class="gallery">
-          <figure>
+          <figure class="wide">
             <a class="shot" href="assets/screens/fpga.webp">
               <img
                 src="assets/screens/fpga.webp"
@@ -439,19 +439,76 @@
               >
             </figcaption>
           </figure>
-          <aside class="soon" aria-labelledby="soon-heading">
-            <span class="tag" data-fr="Bientôt">Coming soon</span>
-            <svg class="project-icon" aria-hidden="true" viewBox="0 0 32 32">
-              <path d="M3 15 16 4l13 11M7 12v15h18V12M13 27v-8h6v8" />
-            </svg>
-            <h3 id="soon-heading" data-fr="Domotique et bâtiment">Home and building automation</h3>
-            <p
-              data-fr="Une maison pilotée par la météo&nbsp;: éclairage, volets, chauffage, énergie et supervision CVC, reliés par des réseaux KNX, BACnet, Modbus, MQTT, DALI et Matter simulés."
-            >
-              A weather-driven house with lighting, shutters, heating, energy and HVAC supervision, connected
-              through simulated KNX, BACnet, Modbus, MQTT, DALI and Matter networks.
-            </p>
-          </aside>
+        </div>
+
+        <h3 class="group" data-fr="Domotique et bâtiment">Home and building automation</h3>
+        <div class="gallery">
+          <figure class="wide">
+            <a class="shot" href="assets/screens/villa.webp">
+              <img
+                src="assets/screens/villa.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="3D view of a generic villa at noon, with solar panels on the roof and labels for the living room at 24.4 °C, the garage battery at 100 % and the PV roof at 3.72 kW."
+                data-fr-alt="Vue 3D d’une villa générique à midi, avec des panneaux solaires sur le toit et des étiquettes pour le séjour à 24,4 °C, la batterie du garage à 100 % et le toit photovoltaïque à 3,72 kW."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Maison pilotée par la météo">Weather-driven home</strong>
+              <span
+                data-fr="Une villa générique ouverte depuis son modèle IFC4. L’éclairage, les volets, le chauffage, l’énergie avec le microréseau MG-101 et la chaufferie suivent la même horloge simulée, avec des modes pédagogiques et des réseaux KNX TP, DALI, MQTT, Matter sur Thread, Zigbee, Modbus TCP et RTU et BACnet/IP simulés."
+                >A generic villa opened from its IFC4 model. Lighting, shutters, heating, energy with the MG-101
+                microgrid and the plant room follow one simulated clock, with teaching modes and simulated KNX TP,
+                DALI, MQTT, Matter over Thread, Zigbee, Modbus TCP and RTU and BACnet/IP networks.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/screens/office.webp">
+              <img
+                src="assets/screens/office.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="Plans of the three floors of a generic office building, each zone shaded by its CO₂ level, with the selected meeting room and its IFC4 zone, GlobalId, area and volume."
+                data-fr-alt="Plans des trois niveaux d’un immeuble de bureaux générique, chaque zone colorée selon son taux de CO₂, avec la salle de réunion sélectionnée et sa zone IFC4, son GlobalId, sa surface et son volume."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Petit immeuble tertiaire">Small office building</strong>
+              <span
+                data-fr="Un immeuble générique de trois niveaux et douze zones, lu dans un modèle IFC4. Suivez la centrale de traitement d’air avec récupération de chaleur et ventilation selon le CO₂, l’éclairage DALI selon la présence et la lumière du jour, et le sous-comptage Modbus."
+                >A generic building with three floors and twelve zones, read from an IFC4 model. Follow the air
+                handling unit with heat recovery and CO₂ demand control, DALI lighting from presence and
+                daylight, and Modbus sub-metering.</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/screens/alarms.webp">
+              <img
+                src="assets/screens/alarms.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="Alarm console during a boiler room power cut: a flood banner, one first-out alarm in the managed list with Acknowledge and Shelve buttons, and 28 alarms in the raw list."
+                data-fr-alt="Console d’alarmes pendant une coupure de courant en chaufferie&nbsp;: un bandeau d’avalanche, une seule alarme de cause première dans la liste gérée avec les boutons Acknowledge et Shelve, et 28 alarmes dans la liste brute."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Avalanche d’alarmes en chaufferie">Alarm flood in the boiler room</strong>
+              <span
+                data-fr="Une coupure de courant arrête les deux chaudières en cascade. La liste gérée n’affiche que la cause première, à acquitter, à côté de la liste brute. L’écran de supervision BACnet/IP, l’ascenseur et des profils de régulation pédagogiques sont encore en cours."
+                >A power cut stops the two cascaded boilers. The managed list shows only the first-out cause,
+                ready to acknowledge, next to the raw list. The BACnet/IP supervision screen, the lift and
+                teaching control profiles are still in progress.</span
+              >
+            </figcaption>
+          </figure>
         </div>
       </section>
 

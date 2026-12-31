@@ -374,7 +374,6 @@ h2 {
 }
 article,
 figure,
-.soon,
 .facts li {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -445,8 +444,7 @@ details p {
   gap: 1.25rem;
   align-items: start;
 }
-figure,
-.soon {
+figure {
   overflow: hidden;
 }
 .wide {
@@ -494,22 +492,6 @@ figcaption strong {
   letter-spacing: 0.06em;
   color: var(--muted);
 }
-.soon {
-  display: grid;
-  align-content: start;
-  gap: 1rem;
-  padding: clamp(1.3rem, 2.1vw, 2rem);
-  border-style: dashed;
-  align-self: stretch;
-}
-.soon .tag {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-.soon .project-icon {
-  color: light-dark(#a1520b, #ffb870);
-}
-.soon h3,
 .facts h3 {
   margin: 0;
   font-size: clamp(1.25rem, 1.7vw, 1.5rem);
@@ -655,7 +637,6 @@ footer .note {
     flex-direction: column;
     align-items: flex-start;
   }
-  .soon h3,
   .facts h3 {
     margin: 0;
   }
@@ -755,7 +736,6 @@ footer .note {
     letter-spacing: 0.05em;
   }
   article,
-  .soon,
   .facts li {
     padding: 1.3rem;
   }
