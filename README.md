@@ -69,7 +69,8 @@ plate shows an overhang warning. Same rules as above.
 `workshops/visit/index.html` is a first-person visit of a small fictional
 building, one self-contained page of about 10 MB. Its machines make a sample
 message, or the message of an encrypted link. The page only reads such links.
-Its models are SO-101 (Apache-2.0) and generic machines. Same rules as above.
+Its models are SO-101 (Apache-2.0) and generic machines, with three kinds of
+3D printers. Same rules as above.
 
 - Each page follows the site settings. It reads the theme from
   `temporixlabs.theme` (Auto, Dark or Light) and the language from `?lang=`
