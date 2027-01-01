@@ -70,6 +70,8 @@ plate shows an overhang warning. Same rules as above.
 `workshops/visit/index.html` is a first-person visit of a small fictional
 building, one self-contained page of about 10 MB. Its machines make a sample
 message, or the message of an encrypted link. The page only reads such links.
+A link opens the full visit or one of three shorter ones, and
+`?visit=automation-robotics` opens the sample of one of them.
 Its models are SO-101 (Apache-2.0) and generic machines, with three kinds of
 3D printers. Same rules as above.
 
