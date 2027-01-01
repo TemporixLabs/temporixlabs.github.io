@@ -73,6 +73,14 @@ message, or the message of an encrypted link. The page only reads such links.
 Its models are SO-101 (Apache-2.0) and generic machines, with three kinds of
 3D printers. Same rules as above.
 
+`workshops/safety-cell/index.html` is the machine safety cell, one
+self-contained page of about 100 kB. It simulates a generic robot cell with a
+light curtain, an interlocked door, emergency stops and zones at a 1 ms step,
+with the generic R-101 arm and a demonstration scene. It opens scene files
+from the file picker or by drag and drop only, never from an address, and
+refuses teacher files. Its “Trademarks and limits” dialog lists the standards
+it cites. Same rules as above.
+
 - Each page follows the site settings. It reads the theme from
   `temporixlabs.theme` (Auto, Dark or Light) and the language from `?lang=`
   or `temporixlabs.lang`. Links marked `data-keep-lang` pass the current
