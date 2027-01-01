@@ -212,6 +212,7 @@
                 <a href="workshops/engraving/" data-keep-lang data-fr="gravure de texte CNC">CNC text engraving</a>,
                 <a href="workshops/printing-text/" data-keep-lang data-fr="texte en relief à imprimer">relief text to print</a>,
                 <a href="workshops/visit/" data-keep-lang data-fr="visite d’un bâtiment">building visit</a>,
+                <a href="workshops/analog/" data-keep-lang data-fr="oscilloscope XY">XY oscilloscope</a>,
                 <a href="workshops/safety-cell/" data-keep-lang data-fr="cellule de sécurité machine">machine safety cell</a>.
               </p>
             </details>
@@ -333,19 +334,48 @@
               />
             </a>
             <figcaption>
-              <strong data-fr="Huit salles pour un message">Eight rooms, one message</strong>
+              <strong data-fr="Douze salles pour un message">Twelve rooms, one message</strong>
               <span
-                data-fr="Parcourez un petit bâtiment fictif. Dans chaque salle, une machine réalise une partie du message&nbsp;: variateur et moteur d’une enseigne lumineuse, matrice de LED, microcontrôleur et sa liaison série, ligne de tri, projecteur à deux axes asservis, bras SO-101, imprimantes 3D, fraiseuse. Le hall réunit le tout."
-                >Walk through a small fictional building. In each room a machine makes a part of the message: the
-                drive and motor of an illuminated sign, an LED matrix, a microcontroller and its serial line, a
-                sorting line, a projector on two servo axes, an SO-101 arm, 3D printers, a mill. The hall brings it all together.</span
+                data-fr="Parcourez un petit bâtiment fictif. Dans chaque salle, une machine réalise une partie du message&nbsp;: billes en chute libre sous un stroboscope, enseigne et son variateur, oscilloscope, FPGA et matrice de LED, microcontrôleur, ligne de tri, axes asservis, traceur mural, bras SO-101, imprimantes 3D, fraiseuse, réseau industriel et sa cybersécurité. Le hall réunit le tout. Exportez la visite en vidéo."
+                >Walk through a small fictional building. In each room a machine makes a part of the message: falling
+                balls under a strobe, a sign and its drive, an oscilloscope, an FPGA and its LED matrix, a microcontroller, a
+                sorting line, servo axes, a wall plotter, an SO-101 arm, 3D printers, a mill, an industrial network and its security. The hall brings it all together.
+                Export the visit as a video.</span
               >
               <a class="btn try" href="workshops/visit/" data-keep-lang
                 ><span data-fr="Commencer la visite">Start the visit</span
                 ><svg aria-hidden="true"><use href="#out" /></svg
               ></a>
-              <small data-fr="Page unique d’environ 10&nbsp;Mo · simulation pédagogique">
-                Single page of about 10&nbsp;MB · teaching simulation</small
+              <small data-fr="Page unique d’environ 12&nbsp;Mo · simulation pédagogique">
+                Single page of about 12&nbsp;MB · teaching simulation</small
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="workshops/analog/" data-keep-lang>
+              <img
+                src="assets/screens/analog.webp"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="A generic oscilloscope in XY mode shows a handwritten word drawn by two converters, next to the settings of the resolution, the gain and the filter."
+                data-fr-alt="Un oscilloscope générique en mode XY affiche un mot manuscrit dessiné par deux convertisseurs, à côté des réglages de la résolution, du gain et du filtre."
+              />
+            </a>
+            <figcaption>
+              <strong data-fr="Un mot sur l’oscilloscope">A word on the oscilloscope</strong>
+              <span
+                data-fr="Deux convertisseurs numérique-analogique dessinent votre texte en mode XY. Choisissez leur résolution, réglez l’amplificateur, puis le filtre RC. L’atelier dit ce qui ne va pas&nbsp;: trop petit, saturé, en escalier ou trop lissé."
+                >Two digital-to-analog converters draw your text in XY mode. Choose their resolution, set the amplifier, then
+                the RC filter. The workshop says what is wrong: too small, saturated, in steps or too smooth.</span
+              >
+              <a class="btn try" href="workshops/analog/" data-keep-lang
+                ><span data-fr="Ouvrir l’oscilloscope">Open the oscilloscope</span
+                ><svg aria-hidden="true"><use href="#out" /></svg
+              ></a>
+              <small data-fr="Page unique d’environ 300&nbsp;ko · simulation pédagogique">
+                Single page of about 300&nbsp;kB · teaching simulation</small
               >
             </figcaption>
           </figure>

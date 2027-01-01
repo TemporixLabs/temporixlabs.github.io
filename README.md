@@ -68,12 +68,19 @@ term FFF (fused filament fabrication). The standing
 plate shows an overhang warning. Same rules as above.
 
 `workshops/visit/index.html` is a first-person visit of a small fictional
-building, one self-contained page of about 10 MB. Its machines make a sample
+building, one self-contained page of about 12 MB. Its twelve rooms make a sample
 message, or the message of an encrypted link. The page only reads such links.
 A link opens the full visit or one of three shorter ones, and
 `?visit=automation-robotics` opens the sample of one of them.
 Its models are SO-101 (Apache-2.0) and generic machines, with three kinds of
-3D printers. Same rules as above.
+3D printers, and a virtual board inspired by the DE2. The page can save the
+visit as an MP4 file. The network room only plays frames on screen: it sends nothing. The
+browser makes the file and sends nothing; anyone who
+has the file can read the message. Same rules as above.
+
+`workshops/analog/index.html` is the XY oscilloscope, the workshop of the analog
+room, one self-contained page of about 300 kB with ideal generic components. It
+has no link to share. Same rules as above.
 
 `workshops/safety-cell/index.html` is the machine safety cell, one
 self-contained page of about 100 kB. It simulates a generic robot cell with a
@@ -88,7 +95,7 @@ it cites. Same rules as above.
   or `temporixlabs.lang`. Links marked `data-keep-lang` pass the current
   language.
 - Its header links back to `#try`.
-- Each page can copy an encrypted link that opens the animation and plays it
+- The pages with an animation can copy an encrypted link that opens the animation and plays it
   in a loop. The settings are in the URL fragment, which a browser does not
   send to the server. The key is in the link, or comes from a passphrase.
 - The “Try it online” section can take further entries. Add a `figure` to
