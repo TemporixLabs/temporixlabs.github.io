@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Temporix · AC power</title>
+    <style>
+      * {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #163044;
+  background: #f2f5f4;
+  font:
+    15px/1.45 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  --green: #00695e;
+  --edge: #d8e2e4;
+  --soft: #516a7b;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--edge);
+}
+main,
+nav {
+  width: min(1230px, 94%);
+  margin: auto;
+}
+nav,
+.between,
+.tools,
+.tabs,
+.comp,
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+nav {
+  height: 60px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+a span,
+#group {
+  color: var(--green);
+}
+#group {
+  font-size: 14px;
+  font-weight: 650;
+  margin-left: auto;
+}
+#lang {
+  margin-left: auto;
+}
+#group + #lang {
+  margin-left: 0;
+}
+.between,
+.comp {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  line-height: 1.2;
+  font-size: clamp(25px, 3vw, 34px);
+  letter-spacing: -0.8px;
+  margin-bottom: 6px;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: -0.3px;
+}
+p,
+small,
+footer {
+  color: var(--soft);
+}
+.note,
+footer {
+  font-size: 13px;
+}
+.top {
+  margin: 22px 0 17px;
+}
+.warning,
+#error {
+  background: #fff3e1;
+  color: #713d12;
+  padding: 10px 14px;
+  border-left: 4px solid #d68a35;
+  border-radius: 4px;
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.87fr) minmax(0, 1.52fr);
+  gap: 17px;
+  align-items: start;
+}
+.card,
+.scope {
+  background: white;
+  padding: 19px;
+  border-radius: 15px;
+  border: 1px solid var(--edge);
+  min-width: 0;
+}
+.tabs {
+  background: #eef3f4;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #c9d6d8;
+  border-radius: 7px;
+  min-height: 35px;
+  padding: 6px 9px;
+  min-width: 0;
+}
+button,
+select {
+  cursor: pointer;
+  font-size: 13px;
+}
+button {
+  font-weight: 620;
+}
+button:hover {
+  border-color: var(--green);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.tabs button {
+  flex: 1;
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 5px;
+}
+.tabs button[aria-pressed="true"],
+#csv {
+  background: var(--green);
+  color: white;
+}
+label {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 550;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  accent-color: var(--green);
+  color: #163044;
+  font-weight: 550;
+  font-size: 14px;
+}
+input[type="range"] {
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+input:invalid {
+  border-color: #b64315;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.inputs h2:not(:first-child) {
+  margin-top: 19px;
+}
+#inputs > div {
+  border-top: 1px solid var(--edge);
+  margin-top: 10px;
+  padding-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 0.8fr 1.15fr auto;
+  align-items: end;
+  gap: 7px;
+}
+#inputs .name {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #163044;
+  font-size: 14px;
+}
+input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  margin: 0;
+}
+#add {
+  margin-top: 11px;
+  color: var(--green);
+}
+#status {
+  font-size: 13px;
+  margin-top: 8px;
+}
+#status.warn {
+  color: #a34803;
+}
+.comp {
+  margin-top: 5px;
+  background: #edf7f4;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--green);
+}
+output,
+.num {
+  color: var(--green);
+  font-weight: 650;
+  font-size: 14px;
+}
+.scope {
+  color: #f7fbff;
+  background: #102839;
+  border-color: #102839;
+}
+.scope .num {
+  color: #64e3c9;
+}
+.legend {
+  color: #d2e0eb;
+  font-size: 13px;
+  margin-top: 6px;
+  gap: 18px;
+}
+.legend > span:before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  border-top: 3px dashed #ffb36b;
+  margin: 0 6px 3px 0;
+}
+.legend > span + span:before {
+  border-top: 3px solid #50e2c0;
+}
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+#acCircuit {margin-bottom:16px}
+#acCircuit .between {flex-wrap:wrap}
+.networkViews {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px;margin-block:8px}
+.networkViews svg {max-width:380px;margin:auto;font:600 14px system-ui;text-anchor:middle;fill:currentColor}
+.networkViews path,.networkViews rect,.networkViews circle {stroke:currentColor;fill:none;stroke-width:1.8}
+.networkViews circle {fill:currentColor}
+.networkViews rect {fill:var(--green);fill-opacity:.07;stroke:var(--green)}
+#connection,#branchData {color:var(--green)}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  border-top: 1px solid #385165;
+  padding-top: 13px;
+}
+.kpis small {
+  display: block;
+  color: #b9cddd;
+  font-size: 12px;
+}
+.kpis b {
+  font-size: clamp(16px, 1.5vw, 22px);
+  white-space: nowrap;
+  letter-spacing: -0.5px;
+}
+#measures .card,
+.chart,
+details {
+  margin-top: 15px;
+}
+.table {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 9px 0 12px;
+}
+td,
+th {
+  text-align: right;
+  padding: 8px 7px;
+  border-bottom: 1px solid #e4ebec;
+  white-space: nowrap;
+}
+th {
+  font-size: 12px;
+  color: var(--soft);
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+tbody tr:last-child {
+  background: #e8f6f1;
+  color: var(--green);
+  font-weight: 700;
+}
+#sum,
+#reduction,
+details p {
+  font-size: 14px;
+  margin-top: 8px;
+}
+#reduction {
+  color: var(--green);
+  font-weight: 600;
+}
+.chartGrid {
+  display: grid;
+  grid-template-columns: 27% 1fr;
+  gap: 18px;
+  align-items: center;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+footer {
+  margin: 18px 0 24px;
+}
+.formula {
+  font-size: 16px;
+  color: #142d3e;
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 350px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .card,
+  .scope {
+    padding: 14px;
+  }
+  .kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 805px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .right {
+    grid-row: 1;
+  }
+  #group {
+    display: none;
+  }
+  #group + #lang {
+    margin-left: auto;
+  }
+  .chartGrid {
+    grid-template-columns: 1fr;
+  }
+  #vectors {
+    max-width: 245px;
+    margin: auto;
+  }
+  .tools {
+    margin-left: auto;
+  }
+}
+@media (max-width: 520px) {
+  main {
+    width: 95%;
+  }
+  .card,
+  .scope {
+    padding: 12px;
+  }
+  .top {
+    margin-block: 14px;
+  }
+  .warning {
+    font-size: 12px;
+  }
+  #inputs > div {
+    gap: 4px;
+  }
+  input,
+  select {
+    padding-inline: 3px;
+  }
+  td,
+  th {
+    font-size: 12px;
+    padding: 7px 3px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  .num {
+    font-size: 13px;
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+  .tools {
+    margin-left: 0;
+  }
+  .kpis b {
+    font-size: 18px;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+.pair {
+  align-items: end;
+}
+#short {
+  margin: 8px 0 0;
+  color: var(--green);
+  font-weight: 620;
+  font-size: 14px;
+}
+.kpis div {
+  min-width: 0;
+}
+.kpis b {
+  font-size: clamp(16px, 1.43vw, 21px);
+}
+@media (max-width: 1140px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 490px) {
+  .kpis b {
+    font-size: 16px;
+  }
+  .tabs {
+    gap: 0;
+  }
+  .tabs button {
+    padding-inline: 1px;
+  }
+  #inputs > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr) minmax(0, 1.25fr) auto;
+  }
+}
+@media (max-width: 365px) {
+  #inputs select {
+    font-size: 12px;
+  }
+  .kpis b {
+    font-size: 15px;
+  }
+  #inputs button {
+    padding-inline: 6px;
+  }
+}
+:root[data-theme="dark"] body {
+  background: #091922;
+  color: #e5edf1;
+  --edge: #354954;
+  --green: #73e2c7;
+  --soft: #b8cbd3;
+}
+:root[data-theme="dark"] :is(header, .card) {
+  background: #172c39;
+}
+:root[data-theme="dark"] :is(button, input, select, .tabs) {
+  background: #0e2230;
+  color: #e7f2f6;
+  border-color: var(--edge);
+}
+:root[data-theme="dark"] :is(button[aria-pressed="true"], #csv) {
+  background: #027465;
+  color: white;
+}
+:root[data-theme="dark"] :is(.name, .formula) {
+  color: #eaf1f5 !important;
+}
+:root[data-theme="dark"] :is(.comp, tbody tr:last-child) {
+  background: #133d40;
+}
+:root[data-theme="dark"] :is(td, th) {
+  border-color: var(--edge);
+}
+:root[data-theme="dark"] #status.warn {
+  color: #ffb36b;
+}
+.legend {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+#chainLabel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  margin-left: auto;
+  color: #e5cfff;
+}
+#chainLabel input {
+  accent-color: #c7afe7;
+}
+#chainHint {
+  color: #d2e0eb;
+  margin: 7px 0;
+}
+@media (max-width: 600px) {
+  #chainLabel {
+    margin-left: 0;
+  }
+}
+
+/* SPDX-License-Identifier: Apache-2.0 */
+nav {height:auto;min-height:60px;padding-block:8px;flex-wrap:wrap}
+#siteHome {white-space:nowrap}
+#marksButton {margin-left:auto}
+#lang {margin-left:0}
+#marksButton,#marks button,#lang {min-height:44px}
+#marks {width:min(36rem,94vw);max-height:88dvh;color:inherit;padding:clamp(16px,4vw,28px)}
+#marks::backdrop {background:rgb(2 15 24 / 60%)}
+#marks h2 {font-size:1.35rem}
+#marks h3 {font-size:1rem;margin:1.15em 0 .4em;color:var(--green)}
+#marks p {margin-block:.65em}
+#marks form {display:flex;align-items:center;justify-content:space-between;gap:12px}
+#marks button {background:var(--green);color:white;flex:none;min-width:6em}
+:root[data-theme="dark"] #marks button {color:#091922}
+:root[data-theme="dark"] .warning {background:#392b21;color:#ffe1b3}
+:focus-visible {outline:3px solid var(--green);outline-offset:2px}
+@media (max-width:520px) {
+  nav {gap:6px}
+  #siteHome {font-size:13px;letter-spacing:.5px}
+  nav button {padding-inline:7px}
+}
+
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="../../#try" id="siteHome" aria-label="Temporix Labs">‹ TEMPORIX <span>LABS</span></a>
+        <span data-t="group" id="group"></span><button id="marksButton" aria-haspopup="dialog" data-t="marks"></button><button id="lang">FR</button>
+      </nav>
+    </header>
+    <main>
+      <div class="between top">
+        <div>
+          <h1 data-t="title"></h1>
+          <p data-t="subtitle"></p>
+        </div>
+        <div class="tools"><button id="reset" data-t="reset"></button><button id="csv">↓ CSV</button></div>
+      </div>
+      <p class="warning" data-t="safety"></p>
+      <div class="grid">
+        <section class="card inputs">
+          <div class="between">
+            <h2 data-t="network"></h2>
+            <span class="num" id="branchV"></span>
+          </div>
+          <div class="tabs" id="modes">
+            <button data-mode="mono" data-t="mono"></button><button data-mode="star" data-t="star"></button
+            ><button data-mode="delta" data-t="delta"></button>
+          </div>
+          <div class="pair">
+            <label
+              ><span id="voltageLabel"></span
+              ><input id="voltage" type="number" step="any" min="24" max="690" required
+            /></label>
+            <label
+              ><span data-t="freq"></span
+              ><input id="hz" type="number" min="40" max="70" step="any" required
+            /></label>
+          </div>
+          <h2 data-t="loads"></h2>
+          <p class="note" data-t="reference"></p>
+          <div id="inputs"></div>
+          <button id="add" data-t="add"></button>
+          <h2 data-t="correction"></h2>
+          <div class="tabs" id="corrections">
+            <button data-control="off" data-t="off"></button
+            ><button data-control="auto" data-t="auto"></button
+            ><button data-control="manual" data-t="manual"></button>
+          </div>
+          <label id="goal"
+            ><span class="between"><span data-t="target"></span><output id="pfValue"></output></span>
+            <input id="target" type="range" min=".50" max="1" step=".01"
+          /></label>
+          <label id="manualRow" hidden
+            ><span data-t="cap"></span
+            ><input id="uf" min="0" max="100000" step="any" type="number" required
+          /></label>
+          <div class="comp"><span id="bank"></span><b id="capValue"></b></div>
+          <p id="short"></p>
+          <p id="status" role="status"></p>
+        </section>
+        <div class="right">
+          <p id="error" role="alert" hidden data-t="invalid"></p>
+          <div id="measures">
+            <section id="acCircuit" class="card">
+              <div class="between"><h2 data-t="circuit"></h2><b id="connection"></b></div>
+              <div class="networkViews">
+                <svg viewBox="0 0 320 226" role="img" aria-labelledby="netTitle">
+                  <title id="netTitle"></title>
+                  <defs>
+                    <!-- One equivalent load per branch. Capacitors follow its connection. -->
+                    <g id="branch" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M-94 0H-24M24 0H94M-24 -9H24V9H-24Z"/>
+                      <g class="capacitor" style="color:var(--green)">
+                        <path d="M-34 0V24H-4M-4 14V34M4 14V34M4 24H34V0"/>
+                        <circle cx="-34" r="3" fill="currentColor"/><circle cx="34" r="3" fill="currentColor"/>
+                      </g>
+                    </g>
+                  </defs>
+                  <g id="ac-mono">
+                    <use href="#branch" x="160" y="61"/>
+                    <path d="M66 61V159H143M177 159H254V61"/>
+                    <circle cx="160" cy="159" r="17" style="fill:none"/>
+                    <path d="M149 159q5 -12 11 0t11 0"/>
+                    <text x="50" y="66">L</text><text x="270" y="66">N</text>
+                  </g>
+                  <g id="ac-star">
+                    <use href="#branch" x="150" y="32"/><use href="#branch" x="150" y="97"/>
+                    <use href="#branch" x="150" y="162"/>
+                    <path d="M244 32V162"/><circle cx="244" cy="97" r="3"/>
+                    <text x="30" y="37">L1</text><text x="30" y="102">L2</text>
+                    <text x="30" y="167">L3</text><text x="263" y="102">Y</text>
+                  </g>
+                  <g id="ac-delta">
+                    <use href="#branch" transform="translate(207 114.4) rotate(60)"/>
+                    <use href="#branch" transform="translate(160 195.8) rotate(180)"/>
+                    <use href="#branch" transform="translate(113 114.4) rotate(-60)"/>
+                    <text x="160" y="22">L1</text><text x="276" y="201">L2</text>
+                    <text x="44" y="201">L3</text>
+                  </g>
+                </svg>
+                <svg viewBox="0 0 320 226" role="img" aria-labelledby="compTitle">
+                  <title id="compTitle"></title>
+                  <rect x="4" y="12" width="146" height="72" rx="6"/>
+                  <text x="77" y="32" data-t="netLoad"/><text x="77" y="53" id="netP"/><text x="77" y="73" id="netQ"/>
+                  <rect x="170" y="12" width="146" height="72" rx="6"/>
+                  <text x="243" y="32" id="netControl"/><text x="243" y="53" id="netC"/>
+                  <text x="243" y="73" id="netQc"/>
+                  <path d="M77 84V108H143m-7 -5l7 5 -7 5M243 84V108H177m7 -5l-7 5 7 5"/>
+                  <circle cx="160" cy="108" r="15" style="fill:none"/><text x="160" y="113">Σ</text>
+                  <path d="M160 123V144m-5 -7l5 7 5 -7"/>
+                  <rect x="48" y="146" width="224" height="72" rx="6"/>
+                  <text x="160" y="166" id="netSum"/><text x="160" y="187" id="netPf"/><text x="160" y="208" id="netI"/>
+                </svg>
+              </div>
+              <p id="branchData"></p>
+              <p class="note" data-t="compNote"></p>
+              <p class="note" data-t="diagramWarning"></p>
+            </section>
+            <section class="scope">
+              <div class="between">
+                <h2 data-t="diagram"></h2>
+                <span id="phase" class="num"></span>
+              </div>
+              <div class="legend">
+                <span data-t="before"></span><span data-t="after"></span>
+                <label id="chainLabel"
+                  ><input type="checkbox" id="chain" /><span data-t="chain"></span
+                ></label>
+              </div>
+              <p class="note" hidden id="chainHint" data-t="chainHint"></p>
+              <svg id="triangle" viewBox="0 0 640 280" role="img"></svg>
+              <div class="kpis">
+                <div><small data-t="active"></small><b id="active"></b></div>
+                <div><small data-t="reactive"></small><b id="reactive"></b></div>
+                <div><small data-t="apparent"></small><b id="apparent"></b></div>
+                <div><small data-t="line"></small><b id="current"></b></div>
+              </div>
+            </section>
+            <section class="card">
+              <div class="between">
+                <h2 data-t="boucherot"></h2>
+                <span id="pf" class="num"></span>
+              </div>
+              <div class="table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-t="receiver"></th>
+                      <th>P (W)</th>
+                      <th>Q (var)</th>
+                      <th>S (VA)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="balance"></tbody>
+                </table>
+              </div>
+              <p id="sum"></p>
+              <p id="reduction"></p>
+            </section>
+          </div>
+        </div>
+      </div>
+      <section class="card chart" id="traces">
+        <div class="between">
+          <h2 data-t="wave"></h2>
+          <output id="instant"></output>
+        </div>
+        <div class="chartGrid">
+          <svg id="vectors" viewBox="0 0 250 230" role="img"></svg>
+          <div>
+            <svg id="waves" viewBox="0 0 690 212" role="img"></svg
+            ><input id="angle" aria-label="Angle" type="range" min="0" max="360" step="1" value="35" />
+          </div>
+        </div>
+        <p class="note" data-t="axes"></p>
+      </section>
+      <details class="card">
+        <summary data-t="method"></summary>
+        <p data-t="rule"></p>
+        <p class="formula">
+          P = ΣPᵢ &nbsp; · &nbsp; Q = ΣQᵢ &nbsp; · &nbsp; S = √(P² + Q²) &nbsp; · &nbsp; cos φ = P/S
+        </p>
+        <p data-t="sizing"></p>
+        <p class="formula">
+          |Q<sub>c</sub>| = max(0, Q − P tan φ′) &nbsp; · &nbsp; C = |Q<sub>c</sub>| / (n × 2πf ×
+          U<sub>b</sub>²)
+        </p>
+        <p data-t="capacity"></p>
+        <p data-t="assumptions"></p>
+      </details>
+      <footer data-t="footer"></footer>
+    </main>
+    <dialog id="marks" class="card" aria-labelledby="marksTitle">
+      <form method="dialog">
+        <h2 id="marksTitle" data-t="marks"></h2>
+        <button autofocus data-t="close"></button>
+      </form>
+      <h3 data-t="group"></h3>
+      <p data-t="models"></p>
+      <p data-t="ownership"></p>
+      <h3 data-t="limits"></h3>
+      <p data-t="assumptions"></p>
+      <p data-t="deviations"></p>
+      <p class="warning" data-t="safety"></p>
+      <p data-t="diagramWarning"></p>
+    </dialog>
+
+    <script>
+      // SPDX-License-Identifier: Apache-2.0
+// Sinusoidal steady state. Three-phase quantities refer to a balanced system.
+// U is line-to-line in three-phase mode. SI units except C in microfarads.
+const defaults = () => ({
+  mode: "mono",
+  voltage: 230,
+  hz: 50,
+  target: 0.95,
+  correction: "auto",
+  uf: 50,
+  loads: [
+    { watts: 1000, pf: 1, sign: 1, enabled: true },
+    { watts: 1200, pf: 0.8, sign: 1, enabled: true },
+    { watts: 600, pf: 0.6, sign: 1, enabled: true },
+  ],
+});
+function solve({ mode, voltage, hz, target, correction, uf, loads }) {
+  const valid = (n, a, b) => Number.isFinite(n) && n >= a && n <= b;
+  if (
+    !["mono", "star", "delta"].includes(mode) ||
+    !["auto", "off", "manual"].includes(correction) ||
+    !valid(voltage, 24, 690) ||
+    !valid(hz, 40, 70) ||
+    !valid(target, 0.5, 1) ||
+    !valid(uf, 0, 100000) ||
+    !Array.isArray(loads) ||
+    loads.length < 1 ||
+    loads.length > 8
+  )
+    throw Error("Invalid experiment");
+  const phases = mode === "mono" ? 1 : 3;
+  const phaseV = voltage / Math.sqrt(phases);
+  const branchV = mode === "star" ? phaseV : voltage;
+  const scale = phases * (branchV / 230) ** 2;
+  const rows = loads.map(({ watts, pf, sign, enabled }) => {
+    if (
+      !valid(watts, 0, 20000) ||
+      !valid(pf, 0.1, 1) ||
+      ![1, -1].includes(sign) ||
+      typeof enabled !== "boolean"
+    )
+      throw Error("Invalid load");
+    const p = enabled ? watts * scale : 0;
+    const q = (sign * p * Math.sqrt(1 - pf * pf)) / pf;
+    return { p, q, s: p / pf };
+  });
+  const sum = (k) => rows.reduce((s, row) => s + row[k], 0);
+  const p = sum("p"),
+    q = sum("q");
+  const perUF = 2 * Math.PI * hz * phases * branchV ** 2 * 1e-6;
+  const need = Math.max(0, q - p * Math.tan(Math.acos(target)));
+  const c = correction === "manual" ? uf : correction === "auto" ? need / perUF : 0;
+  const qc = -c * perUF;
+  function balance(reactive) {
+    if (Math.abs(reactive) < 1e-9) reactive = 0;
+    const s = Math.hypot(p, reactive);
+    return {
+      p,
+      q: reactive,
+      s,
+      phi: Math.atan2(reactive, p),
+      pf: s ? p / s : null,
+      lineI: s / (phases * phaseV),
+      branchI: s / (phases * branchV),
+    };
+  }
+  return {
+    phases,
+    phaseV,
+    branchV,
+    rows,
+    sumS: sum("s"),
+    before: balance(q),
+    after: balance(q + qc),
+    qc,
+    c,
+    need,
+    perUF,
+  };
+}
+// Load and capacitor have the same topology. Positive phase sequence.
+// The reference is the real or virtual line-to-neutral voltage of phase one.
+function signals(solution, angle) {
+  const { before, after, phases, phaseV } = solution;
+  return Array.from({ length: phases }, (_, k) => {
+    const a = angle - (k * 2 * Math.PI) / 3;
+    const wave = (rms, lag = 0) => Math.SQRT2 * rms * Math.cos(a - lag);
+    const v = wave(phaseV),
+      i = wave(after.lineI, after.phi),
+      raw = wave(before.lineI, before.phi);
+    return { v, i, raw, p: v * i };
+  });
+}
+
+      // SPDX-License-Identifier: Apache-2.0
+"use strict";
+const $ = (id) => document.getElementById(id);
+const query = new URLSearchParams(location.search);
+let theme = "auto";
+try {
+  theme = localStorage.getItem("temporixlabs.theme") || theme;
+} catch {}
+const dark = theme === "dark" || (theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+document.documentElement.dataset.theme = dark ? "dark" : "light";
+let lang = ["fr", "en"].includes(query.get("lang")) ? query.get("lang") : null;
+try {
+  lang = lang || localStorage.getItem("temporixlabs.lang");
+} catch {}
+let fr = ["en", "fr"].includes(lang) ? lang === "fr" : navigator.language.startsWith("fr");
+const copy = {
+  group: ["Electrical engineering", "Électrotechnique"],
+  title: ["AC power and power factor correction", "Bilan de puissances et relèvement du cos φ"],
+  subtitle: [
+    "Combine loads, compensate reactive power and compare line currents.",
+    "Associe des récepteurs, compense la puissance réactive et compare les courants de ligne.",
+  ],
+  reset: ["Reset", "Réinitialiser"],
+  safety: [
+    "Simulation only. Real circuits can cause electric shock and burns. Capacitors may remain charged. These results are not equipment ratings.",
+    "Simulation uniquement. Risques de choc électrique et de brûlure sur un circuit réel. Un condensateur peut rester chargé. Ces calculs ne dimensionnent pas un équipement réel.",
+  ],
+  network: ["Supply", "Alimentation"],
+  mono: ["Single-phase", "Monophasé"],
+  star: ["Star Y", "Étoile Y"],
+  delta: ["Delta Δ", "Triangle Δ"],
+  volts: ["RMS voltage (V)", "Tension efficace (V)"],
+  ll: ["Line-to-line RMS (V)", "Tension composée (V)"],
+  freq: ["Frequency (Hz)", "Fréquence (Hz)"],
+  loads: ["Parallel loads", "Récepteurs en parallèle"],
+  reference: [
+    "Set watts per branch at 230 V. With fixed admittance, active power varies with the square of the branch voltage.",
+    "Saisis les watts par branche sous 230 V. À admittance constante, la puissance active varie comme le carré de la tension de branche.",
+  ],
+  branch: ["per branch", "par branche"],
+  load: ["Load", "Récepteur"],
+  nature: ["Reactive power", "Réactif"],
+  ind: ["Inductive", "Inductif"],
+  capacitive: ["Capacitive", "Capacitif"],
+  add: ["+ Add a load", "+ Ajouter un récepteur"],
+  remove: ["Remove load", "Retirer le récepteur"],
+  correction: ["Power factor correction", "Relèvement du cos φ"],
+  off: ["Off", "Sans"],
+  auto: ["Target cos φ", "Cos φ cible"],
+  manual: ["Manual C", "C manuel"],
+  target: ["Target power factor", "Cos φ visé"],
+  cap: ["Capacitance per branch (µF)", "Capacité par branche (µF)"],
+  bank: ["Ideal capacitor", "Condensateur idéal"],
+  banks: ["Balanced capacitor bank", "Batterie équilibrée"],
+  warn: [
+    "Overcompensation. Q is negative and current leads voltage.",
+    "Surcompensation. Q devient négatif et le courant est en avance sur la tension.",
+  ],
+  lead: [
+    "Leading current. Adding capacitance would increase |Q|.",
+    "Courant en avance. Ajouter une capacité augmenterait |Q|.",
+  ],
+  none: ["No power drawn. Power factor is undefined.", "Aucune puissance appelée. Le cos φ est indéfini."],
+  met: [
+    "The load already meets the target. No capacitor is needed.",
+    "La cible est déjà atteinte sans condensateur.",
+  ],
+  offInfo: [
+    "All reactive power is supplied or absorbed by the network.",
+    "Le réseau fournit ou absorbe toute la puissance réactive.",
+  ],
+  effect: ["The capacitor reduces Q without changing P.", "Le condensateur réduit Q sans modifier P."],
+  invalid: [
+    "Check all values. Complete the highlighted fields within their limits.",
+    "Vérifie les champs signalés et respecte leurs limites.",
+  ],
+  chain: ["Add load vectors", "Additionner les vecteurs"],
+  chainHint: [
+    "Each numbered arrow represents one load. Its horizontal component is P and its vertical component is signed Q. The orange tip is the vector sum.",
+    "Chaque flèche numérotée représente un récepteur. Sa composante horizontale vaut P et sa composante verticale vaut Q avec son signe. Le point orange indique leur somme.",
+  ],
+  diagram: ["Power triangle", "Triangle des puissances"],
+  circuit: ["Circuit and compensation", "Circuit et compensation"],
+  netLoad: ["Loads", "Récepteurs"],
+  equivalent: ["Equivalent load per branch", "Charge équivalente par branche"],
+  compNote: ["Steady state. In automatic mode the bank offsets only the excess reactive power above the target. Each rectangle in the circuit represents the combined load of one branch.",
+            "Régime permanent. En mode automatique, la batterie compense seulement l’excès de puissance réactive par rapport à la cible. Chaque rectangle du circuit regroupe les charges d’une branche."],
+  diagramWarning: ["Simulation diagram. It does not validate real wiring.", "Schéma de simulation : ne valide pas un câblage réel"],
+  before: ["Before", "Avant"],
+  after: ["After", "Après"],
+  active: ["Active power", "Active"],
+  reactive: ["Reactive power", "Réactive"],
+  apparent: ["Apparent power", "Apparente"],
+  line: ["Line current", "Courant de ligne"],
+  boucherot: ["Boucherot’s theorem", "Théorème de Boucherot"],
+  receiver: ["Load", "Récepteur"],
+  total: ["Total before", "Total avant"],
+  final: ["Total after", "Total après"],
+  capRow: ["Capacitors", "Condensateurs"],
+  sum: ["Sum of apparent powers", "Somme des puissances apparentes"],
+  balance: ["Vector total", "Bilan vectoriel"],
+  wave: ["Phasors and instantaneous values", "Vecteurs de Fresnel et valeurs instantanées"],
+  axes: [
+    "Blue shows voltage. Orange and green show line current before and after compensation. The plot shows phase 1 over one period. Voltage and current use separate scales. The three-phase reference is a virtual neutral.",
+    "Tension en bleu, courant de ligne avant en orange et après en vert. Courbes de la phase 1 sur une période. Échelles distinctes pour la tension et le courant. En triphasé, la tension simple se rapporte au neutre virtuel.",
+  ],
+  method: ["How to read the power balance", "Comment établir le bilan de puissances"],
+  rule: [
+    "Add active powers and signed reactive powers separately. Inductive loads absorb reactive power (+Q). Capacitive loads supply it (−Q). Use the magnitude of the resulting vector for apparent power.",
+    "Additionne séparément les puissances actives et les puissances réactives signées. Un récepteur inductif absorbe du réactif (+Q), un récepteur capacitif en fournit (−Q). La puissance apparente est la norme du vecteur résultant.",
+  ],
+  sizing: [
+    "For lagging loads, φ′ is the target angle. The ideal capacitor supplies the difference between the initial Q and the target Q.",
+    "Pour une charge inductive, φ′ est l’angle visé. Le condensateur idéal fournit la différence entre le réactif initial et le réactif visé.",
+  ],
+  capacity: [
+    "C is in farads per branch. n is 1 or 3. In single-phase, I = S/U. In balanced three-phase, I = S/(√3 U) with line-to-line voltage U. Each branch sees U/√3 in star and U in delta.",
+    "C est en farads par branche. n vaut 1 ou 3. En monophasé, I = S/U. En triphasé équilibré, I = S/(√3 U) avec U la tension composée. Chaque branche reçoit U/√3 en étoile et U en triangle.",
+  ],
+  assumptions: [
+    "Steady sinusoidal voltages and currents. Loads and capacitors share the same connection. No harmonics, transients, losses in the supply or resonance model.",
+    "Régime sinusoïdal permanent. Les condensateurs suivent le couplage des récepteurs. Harmoniques, transitoires, pertes du réseau et résonances sont exclus.",
+  ],
+  footer: [
+    "Temporix Labs · Balanced sinusoidal AC model",
+    "Temporix Labs · Modèle sinusoïdal équilibré",
+  ],
+};
+Object.assign(copy, {"marks":["Trademarks and limits","Marques et limites"],"models":["The source, loads and capacitor bank are generic teaching models. They represent no particular brand or equipment model.","La source, les récepteurs et la batterie de condensateurs sont des modèles pédagogiques génériques. Ils ne représentent aucune marque ni aucun modèle d’équipement particulier."],"ownership":["Trademarks belong to their respective owners. No affiliation, endorsement, sponsorship or certification by a manufacturer is implied.","Les marques appartiennent à leurs titulaires respectifs. Cet atelier est indépendant de tout fabricant. Il ne revendique ni affiliation, ni approbation, ni parrainage, ni certification."],"limits":["What the model leaves out","Limites du modèle"],"deviations":["In three-phase mode the loads are balanced. Component tolerances and switching delays can change real currents. No physical installation has been tested. Do not use the calculations or CSV export to select, connect or operate equipment.","En triphasé, les charges sont équilibrées. Les tolérances des composants et les délais de commutation peuvent modifier les courants réels. Aucune installation physique n’a été testée. N’utilisez ni les calculs ni le fichier CSV pour choisir, raccorder ou piloter un équipement."],"close":["Close","Fermer"]});
+const t = (k) => copy[k][+fr];
+const fmt = (v, n = 1) =>
+  v == null
+    ? "—"
+    : (Math.abs(v) < 0.5 * 10 ** -n ? 0 : v).toLocaleString(fr ? "fr-FR" : "en-US", {
+        minimumFractionDigits: n,
+        maximumFractionDigits: n,
+      });
+const put = (id, v) => {
+  $(id).textContent = v;
+};
+const lab = defaults();
+for (const k of ["mode", "correction", "target", "uf", "voltage", "hz"]) {
+  const s = query.get(k);
+  if (!s) continue;
+  const saved = { ...lab };
+  lab[k] = typeof lab[k] === "string" ? s : Number(s);
+  if (k === "target") lab[k] = Math.round(lab[k] * 100) / 100;
+  if (k === "mode" && s !== "mono") lab.voltage = 400;
+  try {
+    solve(lab);
+  } catch {
+    Object.assign(lab, saved);
+  }
+}
+let solution;
+function renderLoads() {
+  $("inputs").replaceChildren();
+  lab.loads.forEach((load, k) => {
+    const div = document.createElement("div");
+    const label = t("load") + " " + (k + 1);
+    div.innerHTML =
+      '<label class="name"><input type="checkbox">' +
+      label +
+      "</label>" +
+      '<label>P₂₃₀ (W)<input type="number" step="any" required min="0" max="20000"></label>' +
+      '<label>cos φ<input type="number" step="any" required min=".1" max="1"></label>' +
+      "<label>" +
+      t("nature") +
+      '<select><option value="1">' +
+      t("ind") +
+      '</option><option value="-1">' +
+      t("capacitive") +
+      "</option></select></label>" +
+      '<button aria-label="' +
+      t("remove") +
+      " " +
+      (k + 1) +
+      '">×</button>';
+    const [toggle, watts, pf, sign, remove] = div.querySelectorAll("input,select,button");
+    toggle.checked = load.enabled;
+    toggle.onchange = () => {
+      if (!watts.validity.valid || !pf.validity.valid) {
+        toggle.checked = load.enabled;
+        div.querySelector(":invalid").reportValidity();
+        return;
+      }
+      load.enabled = toggle.checked;
+      renderLoads();
+      update();
+    };
+    for (const [input, key] of [
+      [watts, "watts"],
+      [pf, "pf"],
+      [sign, "sign"],
+    ]) {
+      input.disabled = !load.enabled;
+      input.value = load[key];
+      input.oninput = () => {
+        load[key] = input === sign ? Number(input.value) : input.valueAsNumber;
+        update();
+      };
+    }
+    remove.disabled = lab.loads.length === 1;
+    remove.onclick = () => {
+      lab.loads.splice(k, 1);
+      renderLoads();
+      update();
+    };
+    $("inputs").append(div);
+  });
+  $("add").disabled = lab.loads.length >= 8;
+}
+function render() {
+  document.documentElement.lang = fr ? "fr" : "en";
+  document.title = "Temporix · " + t("title");
+  document.querySelectorAll("[data-t]").forEach((e) => (e.textContent = t(e.dataset.t)));
+  put("lang", fr ? "EN" : "FR");
+  for (const k of ["voltage", "hz", "target", "uf"]) $(k).value = lab[k];
+  renderLoads();
+  update();
+}
+for (const k of ["voltage", "hz", "target", "uf"])
+  $(k).oninput = () => {
+    lab[k] = $(k).valueAsNumber;
+    update();
+  };
+$("add").onclick = () => {
+  lab.loads.push({ watts: 500, pf: 0.9, sign: 1, enabled: true });
+  renderLoads();
+  update();
+};
+$("reset").onclick = () => {
+  Object.assign(lab, defaults());
+  $("angle").value = 35;
+  $("chain").checked = false;
+  render();
+};
+$("lang").onclick = () => {
+  fr = !fr;
+  render();
+};
+for (const b of document.querySelectorAll("[data-mode]"))
+  b.onclick = () => {
+    const next = b.dataset.mode;
+    if ((next === "mono") !== (lab.mode === "mono"))
+      $("voltage").value = lab.voltage = next === "mono" ? 230 : 400;
+    lab.mode = next;
+    update();
+  };
+for (const b of document.querySelectorAll("[data-control]"))
+  b.onclick = () => {
+    lab.correction = b.dataset.control;
+    if (lab.correction !== "manual" && !$("uf").validity.valid) $("uf").value = lab.uf = 50;
+    update();
+  };
+const line = (x, y, x2, y2, c, w = 1, dash = "") =>
+  '<line x1="' +
+  x +
+  '" y1="' +
+  y +
+  '" x2="' +
+  x2 +
+  '" y2="' +
+  y2 +
+  '" stroke="' +
+  c +
+  '" stroke-width="' +
+  w +
+  '" stroke-dasharray="' +
+  dash +
+  '"/>';
+const txt = (x, y, label, c, anchor = "middle", size = 16) =>
+  '<text x="' +
+  x +
+  '" y="' +
+  y +
+  '" text-anchor="' +
+  anchor +
+  '" font-weight="550" fill="' +
+  c +
+  '" font-size="' +
+  size +
+  '">' +
+  label +
+  "</text>";
+const dot = (x, y, c, r = 4) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>';
+const scale = (v, u, n = 1) => (Math.abs(v) >= 10000 ? fmt(v / 1000, 2) + " k" + u : fmt(v, n) + " " + u);
+$("chain").onchange = triangle;
+function triangle() {
+  const { before: b, after: a } = solution;
+  const chain = $("chain").checked;
+  $("chainHint").hidden = !chain;
+  const path = [{ p: 0, q: 0 }];
+  if (chain)
+    for (const { p, q } of solution.rows) {
+      const last = path.at(-1);
+      path.push({ p: last.p + p, q: last.q + q });
+    }
+  const ordinates = path.map((v) => v.q);
+  const top = Math.max(...ordinates, b.q, a.q),
+    bottom = Math.min(...ordinates, b.q, a.q);
+  const x = 58,
+    z = Math.min(403 / (a.p || 1e-12), 190 / (top - bottom || 1e-12));
+  const y = bottom === top ? 140 : 44 + top * z + (190 - (top - bottom) * z) / 2;
+  const end = x + a.p * z;
+  const orange = "#ffb36b",
+    green = "#50e2c0",
+    white = "#d4e5f1";
+  let g = "";
+  for (let i = 1; i <= 9; i++) g += line(x + 44 * i, 16, x + 44 * i, 251, "#203c4d");
+  for (let i = -5; i <= 5; i++)
+    if (y + i * 44 > 14 && y + i * 44 < 253) g += line(x, y + i * 44, 482, y + i * 44, "#203c4d");
+  g += line(26, y, 485, y, "#68889d", 1.5) + line(x, 18, x, 254, "#68889d", 1.5);
+  g += txt(25, 27, "+Q", white) + txt(25, 251, "−Q", white) + txt(481, y + 20, "P", white);
+  g += line(x, y, end, y, white, 3);
+  for (const [w, color, dash, n] of [
+    [b, orange, "7 5", 0],
+    [a, green, "", 1],
+  ]) {
+    const v = y - w.q * z;
+    const labelY = n ? 166 : 73;
+    g += line(end, y, end, v, color, 2, "4 4") + line(x, y, end, v, color, 3.8, dash);
+    g += dot(end, v, color, 4.5);
+    g +=
+      txt(501, labelY - 24, "cos φ", white, "start", 15) +
+      txt(501, labelY + 2, fmt(w.pf, 3), color, "start", 25) +
+      txt(501, labelY + 24, w.s ? fmt((w.phi * 180) / Math.PI) + "°" : "—", color, "start", 16);
+  }
+  if (chain) {
+    // Accumulate the signed reactive component along the entire path, including
+    // intermediate peaks that may cancel out at the final point.
+    const markers = [];
+    for (let k = 1; k < path.length; k++) {
+      const prev = path[k - 1],
+        next = path[k];
+      const u = x + prev.p * z,
+        v = y - prev.q * z,
+        r = x + next.p * z,
+        s = y - next.q * z;
+      const length = Math.hypot(r - u, s - v);
+      if (length < 0.01) continue;
+      const dx = (r - u) / length,
+        dy = (s - v) / length;
+      const tip = Math.min(8, length / 3),
+        c = "#d1b3ff";
+      g += '<g data-load="' + k + '"><title>' + t("load") + " " + k + "</title>" + line(u, v, r, s, c, 2.4);
+      for (const side of [-0.5, 0.5])
+        g += line(r, s, r - tip * (dx + side * dy), s - tip * (dy - side * dx), c, 2.4);
+      g += "</g>";
+      const cx = (u + r) / 2,
+        cy = (v + s) / 2;
+      if (length > 24 && !markers.some((m) => Math.hypot(m.cx - cx, m.cy - cy) < 23)) {
+        markers.push({ cx, cy });
+        g += dot(cx, cy, c, 10.5) + txt(cx, cy + 5, k, "#102839", "middle", 14);
+      }
+    }
+    g += dot(end, y - b.q * z, orange, 4.5);
+  }
+  const start = y - b.q * z,
+    stop = y - a.q * z;
+  if (stop - start > 18) {
+    const u = end;
+    const half = (start + stop) / 2 + 2;
+    g +=
+      line(u, start + 5, u, stop - 5, "#c7afe7", 2) +
+      line(u - 5, half - 7, u, half, "#c7afe7", 2) +
+      line(u + 5, half - 7, u, half, "#c7afe7", 2);
+    if (stop - start > 45) g += txt(end + 8, (start + stop) / 2 + 5, "Qc", "#e5cfff", "start");
+  }
+  g +=
+    dot(x, y, white) +
+    txt(270, 272, "P = " + scale(a.p, "W") + "   ·   Q = " + scale(a.q, "var"), white, "middle", 16);
+  $("triangle").innerHTML = g;
+  $("triangle").setAttribute("aria-label", t("diagram") + " · " + $("pf").textContent);
+}
+function traces() {
+  if (!solution) return;
+  const deg = Number($("angle").value),
+    angle = (deg * Math.PI) / 180;
+  const { before: b, after: a, phases, phaseV } = solution;
+  const maxI = Math.max(b.lineI, a.lineI) || 1;
+  const [blue, orange, green, grid, ink] = document.documentElement.dataset.theme === "dark"
+    ? ["#81bbff", "#ffb36b", "#65e8c1", "#3d5667", "#d4e5f1"]
+    : ["#2f68b2", "#c8660b", "#00776a", "#d9e3ea", "#375164"];
+  let g = line(14, 115, 236, 115, grid) + line(125, 4, 125, 226, grid);
+  g += '<circle cx="125" cy="115" r="88" stroke="' + grid + '" fill="none"/>';
+  for (let k = phases - 1; k >= 0; k--) {
+    const th = angle - (k * 2 * Math.PI) / 3;
+    const phasor = (phase, r, c, dash = "") => {
+      const x = 125 + r * Math.cos(phase),
+        y = 115 - r * Math.sin(phase);
+      return line(125, 115, x, y, c, 2.7, dash) + dot(x, y, c, 3);
+    };
+    g +=
+      '<g opacity="' +
+      (k ? 0.55 : 1) +
+      '">' +
+      phasor(th, 88, blue) +
+      phasor(th - b.phi, (b.lineI * 74) / maxI, orange, "5 4") +
+      phasor(th - a.phi, (a.lineI * 74) / maxI, green) +
+      txt(125 + 104 * Math.cos(th), 120 - 104 * Math.sin(th), "V" + (k + 1), blue, "middle", 14) +
+      "</g>";
+  }
+  $("vectors").innerHTML = g + dot(125, 115, ink, 3);
+  const w = signals(solution, angle)[0];
+  put(
+    "instant",
+    deg +
+      "°  ·  " +
+      fmt(((deg / 360) * 1000) / lab.hz, 2) +
+      " ms  ·  " +
+      fmt(w.v) +
+      " V  ·  " +
+      fmt(w.i, 2) +
+      " A",
+  );
+  g = line(28, 108, 662, 108, grid);
+  for (let i = 0; i <= 4; i++)
+    g +=
+      line(28 + 158.5 * i, 30, 28 + 158.5 * i, 186, grid) +
+      txt(28 + 158.5 * i, 206, i * 90 + "°", ink, "middle", 14);
+  const samples = Array.from({ length: 361 }, (_, j) => signals(solution, (j * Math.PI) / 180)[0]);
+  const xx = (j) => 28 + (634 * j) / 360;
+  g += line(xx(deg), 25, xx(deg), 186, ink, 1.3);
+  for (const [key, c, rms, x, label] of [
+    ["v", blue, phaseV, 28, "V₁"],
+    ["raw", orange, maxI, 241, "I₁ " + t("before")],
+    ["i", green, maxI, 481, "I₁ " + t("after")],
+  ]) {
+    const yy = (n) => 108 - (n * 75) / (Math.SQRT2 * rms);
+    g +=
+      txt(x, 18, label, c, "start") +
+      '<polyline stroke="' +
+      c +
+      '" stroke-width="2.6" stroke-dasharray="' +
+      (key === "raw" ? "6 4" : "none") +
+      '" fill="none" points="' +
+      samples.map((s, k) => xx(k).toFixed(2) + "," + yy(s[key]).toFixed(2)).join(" ") +
+      '"/>' +
+      dot(xx(deg), yy(w[key]), c);
+  }
+  $("waves").innerHTML = g;
+  for (const id of ["vectors", "waves"])
+    $(id).setAttribute("aria-label", t("wave") + " · " + $("instant").textContent);
+}
+$("angle").oninput = traces;
+function update() {
+  for (const b of document.querySelectorAll("[data-mode]"))
+    b.setAttribute("aria-pressed", String(b.dataset.mode === lab.mode));
+  for (const b of document.querySelectorAll("[data-control]"))
+    b.setAttribute("aria-pressed", String(b.dataset.control === lab.correction));
+  put("voltageLabel", t(lab.mode === "mono" ? "volts" : "ll"));
+  put("pfValue", fmt(lab.target, 2));
+  $("goal").hidden = lab.correction !== "auto";
+  $("manualRow").hidden = lab.correction !== "manual";
+  try {
+    solution = solve(lab);
+  } catch {
+    solution = null;
+  }
+  $("error").hidden = !!solution;
+  $("measures").hidden = $("traces").hidden = $("csv").disabled = !solution;
+  if (!solution) {
+    for (const id of ["short", "capValue", "bank", "status", "branchV"]) put(id, "");
+    return;
+  }
+  const { phases, branchV, rows, sumS, before: b, after: a, qc, c } = solution;
+  for (const mode of ["mono", "star", "delta"])
+    $("ac-" + mode).style.display = mode === lab.mode ? "" : "none";
+  $("acCircuit").classList.toggle("noCap", !c);
+  document.querySelector("#branch .capacitor").style.display = c ? "" : "none";
+  put("connection", t(lab.mode));
+  put("branchData", t("equivalent") + " · " + fmt(branchV) + " V · " + fmt(lab.hz) + " Hz · C = " + fmt(c, 2) + " µF");
+  put("netP", "P = " + scale(b.p, "W"));
+  put("netQ", "Q = " + scale(b.q, "var"));
+  put("netControl", lab.correction === "auto" ? "cos φ* = " + fmt(lab.target, 2) : t(lab.correction));
+  put("netC", phases + " × " + fmt(c, 2) + " µF");
+  put("netQc", "Qc = " + scale(qc, "var"));
+  put("netSum", "Q + Qc = " + scale(a.q, "var"));
+  put("netPf", "cos φ = " + fmt(a.pf, 3));
+  put("netI", "I = " + scale(a.lineI, "A", 2));
+  put("netTitle", [t(lab.mode), $("branchData").textContent].join(" · "));
+  put("compTitle", ["netP", "netQ", "netControl", "netC", "netQc", "netSum", "netPf", "netI"].map(id => $(id).textContent).join(" · "));
+  put("branchV", fmt(branchV) + " V " + t("branch"));
+  put("bank", t(phases === 1 ? "bank" : "banks"));
+  put("capValue", (phases === 3 ? "3 × " : "") + fmt(c, 2) + " µF");
+  const warning = a.q < 0;
+  $("status").classList.toggle("warn", warning);
+  put(
+    "status",
+    t(
+      warning
+        ? b.q >= 0
+          ? "warn"
+          : "lead"
+        : !a.s
+          ? "none"
+          : lab.correction === "auto" && c === 0
+            ? "met"
+            : !c
+              ? "offInfo"
+              : "effect",
+    ),
+  );
+  put("phase", phases === 1 ? t("mono") : (fr ? "Triphasé · " : "Three-phase · ") + t(lab.mode));
+  put("active", scale(a.p, "W"));
+  put("reactive", scale(a.q, "var"));
+  put("apparent", scale(a.s, "VA"));
+  put("current", scale(a.lineI, "A", 2));
+  put("pf", "cos φ  " + fmt(b.pf, 3) + " → " + fmt(a.pf, 3));
+  const row = (name, o) =>
+    "<tr><td>" +
+    name +
+    "</td><td>" +
+    fmt(o.p) +
+    "</td><td>" +
+    fmt(o.q) +
+    "</td><td>" +
+    fmt(o.s) +
+    "</td></tr>";
+  $("balance").innerHTML =
+    rows.map((r, j) => row(t("load") + " " + (j + 1), r)).join("") +
+    row(t("total"), b) +
+    row(t("capRow"), { p: 0, q: qc, s: Math.abs(qc) }) +
+    row(t("final"), a);
+  put(
+    "sum",
+    t("sum") +
+      "   ΣSᵢ = " +
+      fmt(sumS) +
+      " VA. " +
+      t("balance") +
+      "   √(P² + Q²) = " +
+      fmt(b.s) +
+      " VA " +
+      t("before").toLowerCase() +
+      ".",
+  );
+  const change = b.lineI ? ((a.lineI - b.lineI) * 100) / b.lineI : null;
+  put("short", "I = " + fmt(b.lineI, 2) + " A → " + fmt(a.lineI, 2) + " A  ·  cos φ = " + fmt(a.pf, 3));
+  put(
+    "reduction",
+    t("line") +
+      "   " +
+      fmt(b.lineI, 2) +
+      " A → " +
+      fmt(a.lineI, 2) +
+      " A" +
+      (change == null ? "" : "  (" + (change > 0.05 ? "+" : "") + fmt(change) + " %)"),
+  );
+  triangle();
+  traces();
+}
+$("csv").onclick = () => {
+  if (!solution) return;
+  const { before: b, after: a } = solution;
+  const data = [
+    [
+      "mode",
+      "voltage_V",
+      "frequency_Hz",
+      "branch_capacitance_uF",
+      "stage",
+      "P_W",
+      "Q_var",
+      "S_VA",
+      "cos_phi",
+      "line_current_A",
+      "branch_current_A",
+    ],
+  ];
+  for (const s of [b, a])
+    data.push([
+      lab.mode,
+      lab.voltage,
+      lab.hz,
+      solution.c,
+      s === b ? "before" : "after",
+      s.p,
+      s.q,
+      s.s,
+      s.pf,
+      s.lineI,
+      s.branchI,
+    ]);
+  data.push([], ["degrees", "time_s", "phase", "v_V", "i_before_A", "i_after_A", "p_after_W"]);
+  for (let deg = 0; deg < 360; deg++)
+    signals(solution, (deg * Math.PI) / 180).forEach(({ v, i, raw, p }, k) =>
+      data.push([deg, deg / (360 * lab.hz), k + 1, v, raw, i, p]),
+    );
+  const link = document.createElement("a");
+  link.download = "temporix-ac-" + lab.mode + ".csv";
+  link.href = URL.createObjectURL(
+    new Blob([data.map((row) => row.join(",")).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" }),
+  );
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 3000);
+};
+
+render();
+
+(()=>{var a=document.querySelector("#marks"),o=document.getElementById("lang");document.getElementById("marksButton").addEventListener("click",()=>{a.showModal(),a.scrollTop=0});document.getElementById("siteHome").hidden=location.protocol==="file:";o.addEventListener("click",()=>{let e=document.documentElement.lang;try{localStorage.setItem("temporixlabs.lang",e)}catch{}if(location.protocol==="file:")return;let t=new URL(location.href);t.searchParams.set("lang",e),history.replaceState(null,"",t)});var l=matchMedia("(prefers-color-scheme: dark)");function n(){let e=null;try{e=localStorage.getItem("temporixlabs.theme")}catch{}let t=e==="dark"||e!=="light"&&l.matches?"dark":"light";if(document.documentElement.dataset.theme!==t)document.documentElement.dataset.theme=t,traces()}l.addEventListener("change",n);window.addEventListener("storage",(e)=>{if(e.key===null||e.key==="temporixlabs.theme")n()});n();})();
+
+    </script>
+  </body>
+</html>
