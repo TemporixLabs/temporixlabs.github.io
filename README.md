@@ -79,8 +79,8 @@ browser makes the file and sends nothing; anyone who
 has the file can read the message. Same rules as above.
 
 `workshops/analog/index.html` is the XY oscilloscope, the workshop of the analog
-room, one self-contained page of about 300 kB with ideal generic components. It
-has no link to share. Same rules as above.
+room, one self-contained page of about 330 kB with ideal generic components and
+a complete circuit diagram. Same rules as above.
 
 `workshops/safety-cell/index.html` is the machine safety cell, one
 self-contained page of about 100 kB. It simulates a generic robot cell with a
