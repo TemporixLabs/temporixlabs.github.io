@@ -887,7 +887,7 @@ const copy = {
   title: ["AC power and power factor correction", "Bilan de puissances et relèvement du cos φ"],
   subtitle: [
     "Combine loads, compensate reactive power and compare line currents.",
-    "Associe des récepteurs, compense la puissance réactive et compare les courants de ligne.",
+    "Associez des récepteurs, compensez la puissance réactive et comparez les courants de ligne.",
   ],
   reset: ["Reset", "Réinitialiser"],
   safety: [
@@ -904,7 +904,7 @@ const copy = {
   loads: ["Parallel loads", "Récepteurs en parallèle"],
   reference: [
     "Set watts per branch at 230 V. With fixed admittance, active power varies with the square of the branch voltage.",
-    "Saisis les watts par branche sous 230 V. À admittance constante, la puissance active varie comme le carré de la tension de branche.",
+    "Saisissez les watts par branche sous 230 V. À admittance constante, la puissance active varie comme le carré de la tension de branche.",
   ],
   branch: ["per branch", "par branche"],
   load: ["Load", "Récepteur"],
@@ -1468,7 +1468,7 @@ $("csv").onclick = () => {
 
 render();
 
-(()=>{var a=document.querySelector("#marks"),o=document.getElementById("lang");document.getElementById("marksButton").addEventListener("click",()=>{a.showModal(),a.scrollTop=0});document.getElementById("siteHome").hidden=location.protocol==="file:";o.addEventListener("click",()=>{let e=document.documentElement.lang;try{localStorage.setItem("temporixlabs.lang",e)}catch{}if(location.protocol==="file:")return;let t=new URL(location.href);t.searchParams.set("lang",e),history.replaceState(null,"",t)});var l=matchMedia("(prefers-color-scheme: dark)");function n(){let e=null;try{e=localStorage.getItem("temporixlabs.theme")}catch{}let t=e==="dark"||e!=="light"&&l.matches?"dark":"light";if(document.documentElement.dataset.theme!==t)document.documentElement.dataset.theme=t,traces()}l.addEventListener("change",n);window.addEventListener("storage",(e)=>{if(e.key===null||e.key==="temporixlabs.theme")n()});n();})();
+(()=>{var a=document.querySelector("#marks"),r=document.getElementById("lang");document.getElementById("marksButton").addEventListener("click",()=>{a.showModal(),a.scrollTop=0});var o=document.getElementById("siteHome");o.hidden=location.protocol==="file:";function l(){o.setAttribute("href","../../?lang="+document.documentElement.lang+"#try")}l();r.addEventListener("click",()=>{l();let e=document.documentElement.lang;try{localStorage.setItem("temporixlabs.lang",e)}catch{}if(location.protocol==="file:")return;let t=new URL(location.href);t.searchParams.set("lang",e),history.replaceState(null,"",t)});var c=matchMedia("(prefers-color-scheme: dark)");function n(){let e=null;try{e=localStorage.getItem("temporixlabs.theme")}catch{}let t=e==="dark"||e!=="light"&&c.matches?"dark":"light";if(document.documentElement.dataset.theme!==t)document.documentElement.dataset.theme=t,traces()}c.addEventListener("change",n);window.addEventListener("storage",(e)=>{if(e.key===null||e.key==="temporixlabs.theme")n()});n();})();
 
     </script>
   </body>
