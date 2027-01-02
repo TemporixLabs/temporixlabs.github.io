@@ -5193,4 +5193,130 @@ N80 M30
     beside.after(link);
   }
 }
+</script><script>// SPDX-License-Identifier: Apache-2.0
+// A question to copy into the AI assistant of one's choice (ST-752 to ST-755).
+// Any workshop can inline this script, then call temporixAsk(topic) from a button of its own.
+//   topic = {title, about, place, settings}   texts in the language of the page
+//   title: the subject. about: what the page says of it. place and settings: optional.
+// The page gives its own texts only: never what the visitor wrote, the address or its fragment.
+// It sends nothing and names no service. The visitor reads the question, changes it and copies it.
+globalThis.temporixAsk=(()=>{
+  const words={
+    title:["Demander à une IA","Ask an AI"],
+    lead:["Copiez cette question dans l’assistant de votre choix. Vous pouvez la modifier. Cette page n’envoie rien.","Copy this question into the assistant of your choice. You can change it. This page sends nothing."],
+    kind:["Ce que je veux","What I want"],field:["Question","Question"],
+    learn:["Comprendre","Understand"],deepen:["Approfondir","Go further"],quiz:["M’interroger","Quiz me"],
+    warn:["Une IA peut se tromper : vérifiez ses réponses. N’ajoutez rien de personnel.","An AI can be wrong: check its answers. Add nothing personal."],
+    copy:["Copier","Copy"],share:["Partager…","Share…"],close:["Fermer","Close"],
+    copied:["Copié.","Copied."],select:["Copie impossible ici. Le texte est sélectionné : copiez-le avec le clavier ou le menu.","Cannot copy here. The text is selected: copy it with the keyboard or the menu."],
+  };
+  const wanted={
+    learn:["Explique-moi ce sujet simplement, comme à une personne qui débute : ce que l’on voit, pourquoi cela fonctionne, puis un exemple avec un ordre de grandeur.",
+      "Explain this subject simply, as to a beginner: what we see, why it works, then an example with an order of magnitude."],
+    deepen:["Je connais déjà les bases. Donne-moi la loi physique ou le principe et sa formule, un calcul complet avec des valeurs réalistes et leurs unités, les limites de ce modèle, puis ce que l’on utilise aujourd’hui.",
+      "I already know the basics. Give me the physical law or the principle and its formula, a full calculation with realistic values and their units, the limits of this model, then what is used today."],
+    quiz:["Pose-moi cinq questions sur ce sujet, une seule à la fois, de la plus facile à la plus difficile. Attends ma réponse, puis corrige-la et explique avant de passer à la suivante.",
+      "Ask me five questions on this subject, one at a time, from the easiest to the hardest. Wait for my answer, then correct it and explain before the next one."],
+  };
+  const en=()=>document.documentElement.lang.startsWith("en")?1:0,t=k=>words[k][en()];
+  const text=(topic,kind)=>{
+    const l=en(),colon=l?": ":" : ";
+    return [
+      l?"I am exploring an educational simulation, Temporix Studio.":"J’explore une simulation pédagogique, Temporix Studio.",
+      [(l?"Subject":"Sujet")+colon+topic.title+(topic.place?" ("+topic.place+")":""),
+        topic.about&&(l?"What the page says":"Ce qu’en dit la page")+colon+topic.about,
+        topic.settings&&(l?"Current settings":"Réglages actuels")+colon+topic.settings].filter(Boolean).join("\n"),
+      wanted[kind][l],
+      l?"Answer in English and define each technical word. If you have a doubt, say so, and name a source that I can check. Suggest no dangerous experiment: stay in simulation."
+       :"Réponds en français et définis chaque mot technique. Si tu as un doute, dis-le, et cite une source que je peux vérifier. Ne propose aucune expérience dangereuse : reste en simulation.",
+    ].join("\n\n");
+  };
+  let box;
+  const make=()=>{
+    const style=document.createElement("style");
+    style.textContent="#askDialog{box-sizing:border-box;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}#askDialog h2{margin:0 0 8px;font-size:1.2rem}#askDialog p{margin:0 0 10px;font-size:.92rem}#askKinds,#askActions{display:flex;flex-wrap:wrap;gap:8px}#askKinds button[aria-pressed=true]{font-weight:700;box-shadow:inset 0 0 0 2px currentColor}#askText{display:block;box-sizing:border-box;width:100%;height:min(300px,38dvh);min-height:110px;margin:10px 0;padding:8px 10px;font:inherit;font-size:.92rem;line-height:1.45;resize:vertical}#askActions{justify-content:flex-end}#askSaid{min-height:1.4em}";
+    document.head.append(style);
+    const add=(tag,id,parent)=>{const e=document.createElement(tag);if(id)e.id=id;if(tag==="button")e.type="button";parent.append(e);return e};
+    const dialog=add("dialog","askDialog",document.body),title=add("h2","askTitle",dialog),lead=add("p","",dialog),kinds=add("div","askKinds",dialog);
+    const buttons=Object.keys(wanted).map(k=>{const b=add("button","",kinds);b.dataset.kind=k;b.onclick=()=>fill(k);return b});
+    const area=add("textarea","askText",dialog),warn=add("p","",dialog),said=add("p","askSaid",dialog),row=add("div","askActions",dialog);
+    const share=add("button","askShare",row),copy=add("button","askCopy",row),close=add("button","askClose",row);
+    dialog.setAttribute("aria-labelledby","askTitle");kinds.setAttribute("role","group");said.setAttribute("role","status");area.spellcheck=false;copy.className="primary";
+    share.hidden=typeof navigator.share!=="function";
+    let topic;
+    const fill=kind=>{area.value=text(topic,kind);area.scrollTop=0;said.textContent="";buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.kind===kind)))};
+    copy.onclick=async()=>{try{await navigator.clipboard.writeText(area.value);said.textContent=t("copied")}catch{area.focus();area.select();said.textContent=t("select")}};
+    // The text alone: no address, so that the link of a visit never goes with it.
+    share.onclick=()=>navigator.share({text:area.value}).catch(()=>{});
+    close.onclick=()=>dialog.close();
+    return now=>{
+      topic=now;title.textContent=t("title");lead.textContent=t("lead");kinds.setAttribute("aria-label",t("kind"));area.setAttribute("aria-label",t("field"));warn.textContent=t("warn");
+      buttons.forEach(b=>{b.textContent=t(b.dataset.kind)});copy.textContent=t("copy");share.textContent=t("share");close.textContent=t("close");
+      fill("learn");dialog.showModal();
+    };
+  };
+  const ask=topic=>(box??=make())(topic);
+  ask.text=text;ask.label=()=>t("title");
+  return ask;
+})();
+// SPDX-License-Identifier: Apache-2.0
+// The button "Ask an AI" of an ordinary workshop (ST-757 to ST-759). Inline it after ask.js, at the end of the body.
+//   temporixAskButton({into, before, className, short, title, about, place, settings})
+//   into: selector of the row that receives the button. before: selector of its next neighbour there, optional.
+//   short: true writes "AI" alone on a narrow screen, where the whole name stays for a screen reader.
+//   title, about, place: [French, English], or a function that gives this pair at the time of the click.
+//   settings: selectors of lists, sliders, numbers and check boxes, or [selector, [French, English]] to name them,
+//     or a function that gives [[name, value], …]. A hidden control is left out, and what is not a number in a
+//     numeric field too.
+// A text field is refused: the question never holds what the visitor typed, the address or its fragment.
+globalThis.temporixAskButton=options=>{
+  const pick=value=>{const pair=typeof value==="function"?value():value;return pair?.[document.documentElement.lang.startsWith("en")?1:0]};
+  const clean=text=>(text??"").replace(/\s+/g," ").trim().replace(/\s*[:=]$/,"");
+  const numeric=e=>e.type==="text"&&["decimal","numeric"].includes(e.inputMode);
+  const check=(selector,e)=>{if(e&&!(e.tagName==="SELECT"||e.tagName==="INPUT"&&(["range","number","checkbox"].includes(e.type)||numeric(e))))throw Error("Not a setting: "+selector)};
+  // A control gives its number with a point. French writes a comma.
+  const decimal=value=>pick([value&&Number.isFinite(Number(value))?value.replace(".",","):value,value]);
+  const name=e=>{
+    const label=e.labels?.[0]?.cloneNode(true);label?.querySelectorAll("select,input,output,datalist,button").forEach(x=>x.remove());
+    return clean(label?.textContent)||clean(e.getAttribute("aria-label"));
+  };
+  const read=item=>{
+    const [selector,named]=Array.isArray(item)?item:[item],e=document.querySelector(selector);check(selector,e);
+    if(!e?.getClientRects().length||e.tagName==="INPUT"&&numeric(e)&&!/^\s*[-+−]?\d*[.,]?\d+\s*$/.test(e.value))return;
+    const value=e.type==="checkbox"?pick(e.checked?["oui","yes"]:["non","no"]):e.tagName==="SELECT"?clean(e.selectedOptions[0]?.textContent):decimal(clean(e.value));
+    return value&&[named?pick(named):name(e),value];
+  };
+  const settings=()=>{
+    const list=typeof options.settings==="function"?options.settings():(options.settings??[]).map(read);
+    return list.filter(Boolean).map(pair=>pair.join(" = ")).join(pick([" ; ","; "]));
+  };
+  if(Array.isArray(options.settings))for(const item of options.settings){const selector=Array.isArray(item)?item[0]:item;check(selector,document.querySelector(selector))}
+  // A frame for a page that gives none to its dialogs. Any rule of the page wins.
+  const style=document.createElement("style");style.textContent=":where(#askDialog){padding:18px;border:1px solid #8888;border-radius:12px}#askAI .askBrief{display:none}@media(max-width:700px){#askAI[aria-label] .askLong{display:none}#askAI[aria-label] .askBrief{display:inline}}:where(#askText){color:inherit;background:transparent;border:1px solid #8888;border-radius:8px}";document.head.append(style);
+  const row=document.querySelector(options.into);if(!row)throw Error("No place for the question button: "+options.into);
+  const button=document.createElement("button");button.type="button";button.id="askAI";button.className=options.className??"";button.setAttribute("aria-haspopup","dialog");
+  // Both names are in the button, and the style sheet chooses: the page never has to wait for a script when its width changes.
+  const long=button.appendChild(document.createElement("span")),brief=button.appendChild(document.createElement("span"));long.className="askLong";brief.className="askBrief";
+  const write=()=>{const name=temporixAsk.label();long.textContent=name;if(options.short){brief.textContent=pick(["IA","AI"]);button.setAttribute("aria-label",name)}};write();
+  new MutationObserver(write).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  button.onclick=()=>{
+    temporixAsk({title:pick(options.title),about:pick(options.about),place:pick(options.place),settings:settings()});
+    // The keyboard shortcuts of the workshop must not act while the visitor changes the question.
+    const dialog=document.getElementById("askDialog");dialog.onkeydown=dialog.onkeyup=dialog.onkeypress=e=>e.stopPropagation();
+  };
+  row.insertBefore(button,options.before?row.querySelector(options.before):null);
+  return button;
+};
+// SPDX-License-Identifier: Apache-2.0
+// The question of the milling workshop (ST-757). Never the engraved text, the program or its file name.
+{
+  const engraving=()=>!document.getElementById("engrave").hidden;
+  temporixAskButton({
+    into:".toplinks",before:"#info",short:true,
+    title:()=>engraving()?["Graver un texte sur une fraiseuse CNC","Engraving a text on a CNC mill"]:["Fraisage CNC à trois axes","Three-axis CNC milling"],
+    about:()=>engraving()?["une fraiseuse générique simulée suit un programme G-code. La pointe de l’outil trace chaque lettre à une faible profondeur, et la vue montre la matière enlevée.","a simulated generic mill follows a G-code program. The tip of the tool traces each letter at a small depth, and the view shows the removed material."]
+      :["une fraiseuse générique simulée exécute un programme G-code bloc par bloc : approches rapides, passes d’usinage, correction de longueur d’outil. La vue montre la matière enlevée.","a simulated generic mill runs a G-code program block by block: rapid moves, cutting passes, tool length offset. The view shows the removed material."],
+    settings:["#example","#engHand","#engTool","#engHeight","#engDepth","#engFeed","#engPlunge","#engRpm"].map((s,i)=>i?s:[s,["Exemple","Example"]]),
+  });
+}
 </script><script>{const home=document.getElementById("home"),go=()=>home.setAttribute("href","../../?lang="+document.documentElement.lang+"#try");new MutationObserver(go).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});go()}</script></body></html>
