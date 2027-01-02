@@ -72,6 +72,9 @@ building, one self-contained page of about 15 MB. A cabinet of curiosities opens
 eight objects, drawn by the page, from rubbed amber to the filament lamp. Its
 fifteen rooms make a sample message, or the message of an encrypted link. The page
 only reads such links.
+Each object of the cabinet links to its Wikipedia article, opened only on a click.
+Each room offers a question to copy into the AI assistant of your choice; the page
+names no service, sends nothing, and never puts the message or the link in it.
 In the mathematics and English rooms, the visitor writes the year on a blackboard,
 in chalk or with the keyboard, before the hall shows the whole message. The
 handwriting is read in the browser by InkCommons Recognition (MIT).
