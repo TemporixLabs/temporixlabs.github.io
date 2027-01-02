@@ -5515,4 +5515,45 @@ XYZ = (`+D.points.at(-1).map((r)=>LM(r)).join("   ")+`)
 `+D.map((e)=>{let R0=[e.t,e.phase,Z.mass,Z.mu,Z.force,...e.xyz,e.tip,e.gap,e.torque,e.grip,e.contacts,...e.angles,e.command];if(C)R0.push(e.line,e.shape,Number(A.preload),e.requested,e.servo,e.rightGrip,...e.forces,e.state,A.result.verdict);return R0.join(",")}).join(`
 `)+`
 `)},new ResizeObserver(f0).observe(Z0("chart")),w0();try{S=await PZ();for(let k of[...J,"cycle","loadProgram","normal","heavy","weak","slick"])Z0(k).disabled=!1;l0(BJ)}catch(k){G0(k)}}
+</script><script>// SPDX-License-Identifier: Apache-2.0
+// From a workshop back to the place left in the building visit (ST-722).
+// Each workshop inlines it after its header or at the end of its body. With ?from=visit&room=…, it adds
+// one link after [data-visit-return], or else after the home link, or else after the name in the header.
+// The visit keeps its own address, which may hold a key: this code never reads it. It only knows the
+// opaque key of that history entry.
+{
+  const query=new URLSearchParams(location.search),root=document.documentElement,here=window.navigation?.currentEntry?.key;
+  const read=()=>{try{return JSON.parse(sessionStorage.getItem("temporix.visit"))||{}}catch{return {}}};
+  const save=m=>{try{sessionStorage.setItem("temporix.visit",JSON.stringify(m))}catch{}};
+  // Some pages rewrite their address. After a reload, the key of this entry tells that it came from the visit.
+  const room=query.get("from")==="visit"?query.get("room")||"":here&&read().here===here?String(read().room):"";
+  const beside=document.querySelector("[data-visit-return],a#home,a#siteHome,a#studioHome")||document.querySelector("header b,header a");
+  if(/^[a-z]{1,16}$/.test(room)&&beside){
+    const link=document.createElement("a"),narrow=matchMedia("(max-width:700px)");
+    const lang=()=>root.lang.startsWith("en")?"en":"fr";
+    const mark=()=>{const m=read();return m.room===room?m:null};
+    if(here&&mark())save({...mark(),here});
+    const label=()=>{
+      const en=lang()==="en",full=en?"Back to the visit":"Retour à la visite";
+      link.textContent="← "+(narrow.matches?en?"Visit":"Visite":full);link.setAttribute("aria-label",full);link.title=full;
+      // Each page of the website is a directory. Studio gives the address, the other pages are beside the visit.
+      const url=new URL(beside.dataset.visitReturn||(/\/(index\.html)?$/.test(location.pathname)?"../visit/":"visit"),location.href);
+      url.search=String(new URLSearchParams({resume:"1",room,lang:lang()}));link.href=url.href;
+    };
+    link.id="visitReturn";link.rel="noreferrer";
+    link.style.cssText="display:inline-flex;align-items:center;flex:none;box-sizing:border-box;min-height:32px;margin:0 .4em;padding:0 .6em;border:1px solid currentColor;border-radius:6px;color:inherit;background:none;font-size:14px;line-height:1.2;text-decoration:none;white-space:nowrap";
+    link.addEventListener("click",e=>{
+      const m=mark();if(!m||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      save({...m,lang:lang()});
+      const nav=window.navigation;
+      if(nav&&nav.entries){
+        if(!nav.entries().some(x=>x.key===m.key))return;
+        e.preventDefault();nav.traverseTo(m.key).committed.catch(()=>{location.href=link.href});
+      }else if(history.length>1){e.preventDefault();history.go(-Math.max(1,history.length-m.length))}
+    });
+    label();narrow.addEventListener("change",label);
+    new MutationObserver(label).observe(root,{attributes:true,attributeFilter:["lang"]});
+    beside.after(link);
+  }
+}
 </script></body></html>

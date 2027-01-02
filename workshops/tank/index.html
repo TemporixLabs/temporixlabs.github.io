@@ -3864,4 +3864,45 @@ ${t.stack}`;return s}function ye(t,e){return t=t>>>0,Io().subarray(t/4,t/4+e)}fu
 `+n.rows.map((S)=>S.join(",")).join(`
 `)+`
 `,"text/csv"),D("events").onclick=()=>G(te("reglages.json","settings.json"),JSON.stringify({model:"TK101",step_s:0.2,end_s:n.rows.at(-1)[0],events:n.events},null,2),"application/json"),document.addEventListener("locale",L),C(),x(),V(),queueMicrotask(w),new ResizeObserver(N).observe(U),document.addEventListener("displaypulse",()=>{if(r)cancelAnimationFrame(d),F(performance.now())})}D("openMarks")?.addEventListener("click",()=>D("marks").showModal());var bi=D("face");if(bi){let t=function(){let e=te(",","."),i=(o)=>o.replace(/(\d)[.,](?=\d)/g,"$1"+e);for(let o of bi.querySelectorAll(".awi-pid-val")){let r=i(o.textContent);if(r!==o.textContent)o.textContent=r}let s=bi.querySelector(".awi-body"),n=s?.getAttribute("aria-label");if(n&&n!==i(n))s.setAttribute("aria-label",i(n))};new MutationObserver(t).observe(bi,{childList:!0,subtree:!0,characterData:!0,attributeFilter:["aria-label"]}),document.addEventListener("locale",t),t()}})();
+</script><script>// SPDX-License-Identifier: Apache-2.0
+// From a workshop back to the place left in the building visit (ST-722).
+// Each workshop inlines it after its header or at the end of its body. With ?from=visit&room=…, it adds
+// one link after [data-visit-return], or else after the home link, or else after the name in the header.
+// The visit keeps its own address, which may hold a key: this code never reads it. It only knows the
+// opaque key of that history entry.
+{
+  const query=new URLSearchParams(location.search),root=document.documentElement,here=window.navigation?.currentEntry?.key;
+  const read=()=>{try{return JSON.parse(sessionStorage.getItem("temporix.visit"))||{}}catch{return {}}};
+  const save=m=>{try{sessionStorage.setItem("temporix.visit",JSON.stringify(m))}catch{}};
+  // Some pages rewrite their address. After a reload, the key of this entry tells that it came from the visit.
+  const room=query.get("from")==="visit"?query.get("room")||"":here&&read().here===here?String(read().room):"";
+  const beside=document.querySelector("[data-visit-return],a#home,a#siteHome,a#studioHome")||document.querySelector("header b,header a");
+  if(/^[a-z]{1,16}$/.test(room)&&beside){
+    const link=document.createElement("a"),narrow=matchMedia("(max-width:700px)");
+    const lang=()=>root.lang.startsWith("en")?"en":"fr";
+    const mark=()=>{const m=read();return m.room===room?m:null};
+    if(here&&mark())save({...mark(),here});
+    const label=()=>{
+      const en=lang()==="en",full=en?"Back to the visit":"Retour à la visite";
+      link.textContent="← "+(narrow.matches?en?"Visit":"Visite":full);link.setAttribute("aria-label",full);link.title=full;
+      // Each page of the website is a directory. Studio gives the address, the other pages are beside the visit.
+      const url=new URL(beside.dataset.visitReturn||(/\/(index\.html)?$/.test(location.pathname)?"../visit/":"visit"),location.href);
+      url.search=String(new URLSearchParams({resume:"1",room,lang:lang()}));link.href=url.href;
+    };
+    link.id="visitReturn";link.rel="noreferrer";
+    link.style.cssText="display:inline-flex;align-items:center;flex:none;box-sizing:border-box;min-height:32px;margin:0 .4em;padding:0 .6em;border:1px solid currentColor;border-radius:6px;color:inherit;background:none;font-size:14px;line-height:1.2;text-decoration:none;white-space:nowrap";
+    link.addEventListener("click",e=>{
+      const m=mark();if(!m||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      save({...m,lang:lang()});
+      const nav=window.navigation;
+      if(nav&&nav.entries){
+        if(!nav.entries().some(x=>x.key===m.key))return;
+        e.preventDefault();nav.traverseTo(m.key).committed.catch(()=>{location.href=link.href});
+      }else if(history.length>1){e.preventDefault();history.go(-Math.max(1,history.length-m.length))}
+    });
+    label();narrow.addEventListener("change",label);
+    new MutationObserver(label).observe(root,{attributes:true,attributeFilter:["lang"]});
+    beside.after(link);
+  }
+}
 </script></body></html>
