@@ -68,8 +68,10 @@ term FFF (fused filament fabrication). The standing
 plate shows an overhang warning. Same rules as above.
 
 `workshops/visit/index.html` is a first-person visit of a small fictional
-building, one self-contained page of about 14 MB. Its fourteen rooms make a sample
-message, or the message of an encrypted link. The page only reads such links.
+building, one self-contained page of about 15 MB. A cabinet of curiosities opens it:
+eight objects, drawn by the page, from rubbed amber to the filament lamp. Its
+fifteen rooms make a sample message, or the message of an encrypted link. The page
+only reads such links.
 In the mathematics and English rooms, the visitor writes the year on a blackboard,
 in chalk or with the keyboard, before the hall shows the whole message. The
 handwriting is read in the browser by InkCommons Recognition (MIT).
